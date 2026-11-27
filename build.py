@@ -509,8 +509,7 @@ PAGES = []
 XMAS_BAR = '''
 <a class="xmas-bar" href="/christmas">
   <span class="xb-k">Christmas at the Mill</span>
-  <span class="xb-t">Carols Nov 28 &middot; Santa Nov 29 &middot;
-  Candlelight Dec 11 &amp; 13 &middot; Christmas Eve Dec 24</span>
+  <span class="xb-t">Candlelight Dec 11 &amp; 13 &middot; Christmas Eve Dec 24</span>
   <span class="xb-c">See everything <span class="arw">&rarr;</span></span>
 </a>
 ''' if _christmas_nav_on() else ''
@@ -527,12 +526,10 @@ XMAS_HOME = f'''
     <p class="eyebrow">November &amp; December at Gibson Mill</p>
     <h2 class="display display-sm">Come home for <em>Christmas</em></h2>
     {xmas_video_frame()}
-    <p class="xm-lede">A market, a tree lighting, Santa, carols by candlelight and
-    warm bread in your hands &mdash; all of it in one old cotton mill on McGill Avenue.
+    <p class="xm-lede">A tree lighting, Santa at the Festival, carols by candlelight and
+    the Christmas story &mdash; all of it in one old cotton mill on McGill Avenue.
     Bring everybody.</p>
     <ul class="xm-chips">
-      <li><b>Sat Nov 28</b><span>Carols, Candles &amp; Coffee</span></li>
-      <li><b>Sun Nov 29</b><span>Santa at SOJO</span></li>
       <li><b>Dec 11 &amp; 13</b><span>Candlelight Services</span></li>
       <li><b>Thu Dec 24</b><span>Christmas Eve &middot; 6pm</span></li>
     </ul>
