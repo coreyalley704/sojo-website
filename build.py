@@ -256,17 +256,20 @@ def rows(items):
 import json as _json
 def faq_ld(items):
     import re as _re
-    strip = lambda t: _re.sub(r'<[^>]+>', '', t).replace('&rsquo;', chr(8217)).replace('&ldquo;', chr(8220)).replace('&rdquo;', chr(8221)).replace('&mdash;', chr(8212)).replace('&middot;', chr(183)).replace('&amp;', '&')
+    # Drop "see more →" style links and keep paragraph breaks as spaces.
+    strip = lambda t: _re.sub(r'\s+', ' ', _re.sub(r'<[^>]+>', '', _re.sub(r'</p>', ' ', _re.sub(r'<a [^>]*class=.link.[^>]*>.*?</a>', '', t)))).strip().replace('&rsquo;', chr(8217)).replace('&ldquo;', chr(8220)).replace('&rdquo;', chr(8221)).replace('&mdash;', chr(8212)).replace('&middot;', chr(183)).replace('&amp;', '&')
     data = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in items]}
     return '<script type="application/ld+json">' + _json.dumps(data) + '</script>'
 
 def faq(items):
+    # Visible accordion plus matching FAQPage schema, so search engines and AI
+    # assistants read these as questions and answers, not loose text.
     out = ['<div class="faq">']
     for q, a in items:
         out.append(f'<details><summary>{q}</summary><div class="a">{a}</div></details>')
     out.append('</div>')
-    return ''.join(out)
+    return ''.join(out) + faq_ld(items)
 
 # ---------------------------------------------------------------- chrome
 def header(active):
@@ -451,7 +454,10 @@ LD = f'''<script type="application/ld+json">{{
 "areaServed":["Concord NC","Kannapolis NC","Harrisburg NC","Charlotte NC","Cabarrus County"],
 "sameAs":["{FB}","{IG}","{YT}","{POD}","{LT}"],
 "openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"12:30"}}],
-"logo":"https://sojo.church/assets/icons/icon-512.png","image":"https://sojo.church/assets/img/social.jpg"}},
+"logo":"https://sojo.church/assets/icons/icon-512.png","image":"https://sojo.church/assets/img/social.jpg",
+"hasMap":"https://www.google.com/maps/search/?api=1&query=SOJO+Church+325+McGill+Ave+NW+Suite+148+Concord+NC+28027"}},
+{{"@type":"Event","@id":"https://sojo.church/#sunday-0900","name":"Sunday Service at SOJO Church (9am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"09:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
+{{"@type":"Event","@id":"https://sojo.church/#sunday-1100","name":"Sunday Service at SOJO Church (11am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"11:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
 {{"@type":"WebSite","@id":"https://sojo.church/#website","url":"https://sojo.church/","name":"SOJO Church","publisher":{{"@id":"https://sojo.church/#church"}}}}
 ]}}</script>'''
 
@@ -810,7 +816,7 @@ visit = f'''
       ("What do I wear?",
        "<p>Whatever you're comfortable in. Jeans and a t-shirt is the norm. If you want to dress up, great — nobody will think twice either way.</p>"),
       ("Where do I park?",
-       f"<p>Come through the main Gibson Mill entrance and look right — SOJO parking is on that side, marked with our directional signs. First-time guest spots are up front. Our team will be outside in vests to help you find a spot and point you to the door.</p><p><a class='link' href='new-home.html'>See the Gibson Mill site map <span class='arw'>→</span></a></p>"),
+       f"<p>Enter Gibson Mill from McGill Ave. First-time guests, parents with young kids, and anyone with mobility needs: use the A Lot, the first lot on your left as you come in. Everyone else: the B Lot (grass field) or the C Lot overflow just past it. Our team will be outside in vests to help you find a spot and point you to the door.</p><p><a class='link' href='new-home.html'>See the Gibson Mill site map <span class='arw'>→</span></a></p>"),
       ("How do I actually get in the building?",
        "<p>Our entrance is right beside the City Club entrance — look for the large SOJO Church sign mounted at the top of the building. Once inside, walk straight down the hallway to the end. Guest Services will be waiting there.</p>"),
       ("How long is the service?",
@@ -3982,7 +3988,6 @@ baptism_page = f'''
     <p class="eyebrow">Honest questions</p>
     <h2 class="display display-sm" style="margin-bottom:30px">Asked all<br>the time</h2>
     {faq(BAPTISM_FAQ)}
-    {faq_ld(BAPTISM_FAQ)}
   </div>
 </section>
 {thread('know','Four seconds of water. A whole life of new.')}
@@ -4147,7 +4152,37 @@ def emit_redirects():
     print(f'redirects: {n} legacy URLs -> live pages')
 
 
+def _old_dist_state():
+    # Remember each page's previous HTML and sitemap date, so <lastmod> only
+    # moves when a page really changes (Bing and ChatGPT use it to re-crawl).
+    lastmod, html = {}, {}
+    sm = os.path.join(DIST, 'sitemap.xml')
+    if os.path.exists(sm):
+        for loc, lm in re.findall(r'<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', open(sm).read()):
+            if lm: lastmod[loc] = lm
+    for slug, _ in PAGES:
+        f = os.path.join(DIST, slug)
+        if os.path.exists(f): html[slug] = open(f, encoding='utf-8').read()
+    for st in STANDALONE_SLUGS:
+        f = os.path.join(DIST, st, 'index.html')
+        if os.path.exists(f): html[st + '/'] = open(f, encoding='utf-8').read()
+    return lastmod, html
+
+def _llms_christmas():
+    # Shown in llms.txt through Christmas Day 2026, then drops off by itself.
+    if _dt.date.today() > _dt.date(2026, 12, 25): return ''
+    return ("\nChristmas 2026\n"
+            "- Candlelight Christmas services: Friday, December 11 at 6:30pm; Sunday, December 13 at 9:00am and 11:00am\n"
+            "- Christmas Eve candlelight service: Thursday, December 24 at 6:00pm\n"
+            "- All at The Kettle Room at Gibson Mill. Details: " + BASE_URL + "christmas/\n")
+
 def build_dist():
+    old_lastmod, old_html = _old_dist_state()
+    today = _dt.date.today().isoformat()
+    def _lm(key, loc, new_html):
+        if old_html.get(key) == new_html and loc in old_lastmod:
+            return old_lastmod[loc]
+        return today
     if os.path.exists(DIST): shutil.rmtree(DIST)
     shutil.copytree(OUT, DIST)
     ico = os.path.join(DIST, 'assets/icons/favicon.ico')
@@ -4166,13 +4201,18 @@ def build_dist():
                 os.remove(os.path.join(root, f)); pruned += 1
     copy_standalone()
     emit_redirects()
+    def _loc(slug): return BASE_URL if slug == "index.html" else BASE_URL + slug
     urls = ''.join(
-        f'<url><loc>{BASE_URL if slug=="index.html" else BASE_URL+slug}</loc>'
+        f'<url><loc>{_loc(slug)}</loc><lastmod>{_lm(slug, _loc(slug), html)}</lastmod>'
         f'<changefreq>weekly</changefreq>'
         f'<priority>{"1.0" if slug=="index.html" else "0.8"}</priority></url>'
-        for slug, _ in PAGES)
+        for slug, html in PAGES)
+    def _st_html(st):
+        f = os.path.join(DIST, st, 'index.html')
+        return open(f, encoding='utf-8').read() if os.path.exists(f) else None
     urls += ''.join(
-        f'<url><loc>{BASE_URL}{s}/</loc><changefreq>weekly</changefreq>'
+        f'<url><loc>{BASE_URL}{s}/</loc><lastmod>{_lm(s + "/", BASE_URL + s + "/", _st_html(s))}</lastmod>'
+        f'<changefreq>weekly</changefreq>'
         f'<priority>0.9</priority></url>' for s in STANDALONE_SLUGS)
     with open(os.path.join(DIST, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>'
@@ -4187,7 +4227,8 @@ def build_dist():
         ai_bots = ['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-Web',
                    'anthropic-ai','Google-Extended','Gemini-Deep-Research','PerplexityBot',
                    'Perplexity-User','Applebot-Extended','meta-externalagent','CCBot',
-                   'Bytespider','Amazonbot','DuckAssistBot','cohere-ai','YouBot']
+                   'Bytespider','Amazonbot','DuckAssistBot','cohere-ai','YouBot',
+                   'Claude-SearchBot','Claude-User','Applebot','meta-externalfetcher']
         blocks = ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ai_bots)
         f.write('# SOJO Church — everyone welcome, crawlers included.\n'
                 'User-agent: *\nAllow: /\n\n' + blocks +
@@ -4207,6 +4248,15 @@ Key facts
 - Style: come as you are; casual dress; about 75 minutes; kids ministry at both services
 - Kids: SOJO Kids (birth-5th grade, Sundays) · Youth: SOJO YTH (6th-12th, Wednesdays 6-8pm) · Young adults: SOJO YA (18-30, Sunday nights at 7)
 - Beliefs: historic Christian faith, non-denominational; firm on essentials, open-handed dialogue on secondary matters
+{_llms_christmas()}
+Common questions
+- What should I wear? Whatever is comfortable. Jeans and a t-shirt are normal.
+- Where do I park? Enter Gibson Mill from McGill Ave. First-time guests, parents with young kids and anyone with mobility needs use the A Lot, the first lot on the left. Everyone else uses the B Lot or C Lot just past it.
+- How do I get in? The entrance is beside the City Club entrance, under the large SOJO Church sign. Walk straight down the hall to Guest Services.
+- How long is a service? About 75 minutes. Doors open 30 minutes early, with coffee.
+- What about my kids? SOJO Kids runs during both Sunday services for newborns through 5th grade, with background-checked volunteers and secure check-in.
+- Do I have to give? No. Guests are never expected to give.
+- Is SOJO the church that used to be on Union Street? Yes. SOJO moved from Union Street South to Gibson Mill on September 6, 2026.
 
 Pages
 - [Home]({BASE_URL}): service times, location, what to expect
@@ -4234,7 +4284,7 @@ Pages
 - [SOJO YTH]({BASE_URL}youth.html): 6th-12th grade, Wednesdays 6-8pm
 - [SOJO YA]({BASE_URL}young-adults.html): ages 18-30, Sunday nights at 7
 - [SOJO Swag]({BASE_URL}swag.html): church merch
-"""
+{'- [Christmas at Gibson Mill](' + BASE_URL + 'christmas/): Candlelight services and Christmas Eve' + chr(10) if _dt.date.today() <= _dt.date(2026, 12, 25) else ''}"""
     with open(os.path.join(DIST, 'llms.txt'), 'w') as f:
         f.write(llms)
     print(f'dist/ → {len(PAGES)} pages ({pruned} unused photos pruned) + sitemap + robots')

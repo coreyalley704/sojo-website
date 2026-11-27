@@ -56,4 +56,16 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
 Sitemap: https://sojo.church/sitemap.xml
