@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>We Left a Light On — Santa &amp; Coming Home, Sunday Nov 29 | SOJO Church, Concord NC</title>
-<meta name="description" content="Come home for Christmas this Sunday, November 29, at SOJO Church in Gibson Mill, Concord NC. Services at 9:00 and 11:00 AM, with free pictures with Santa in the atrium after each.">
+<title>Santa at SOJO — Free Pictures with Santa, Sunday Nov 29 | SOJO Church, Concord NC</title>
+<meta name="description" content="Free pictures with Santa this Sunday, November 29, in the atrium after the 9:00 and 11:00 AM services at SOJO Church, Gibson Mill, Concord NC. No sitting fee.">
 <link rel="canonical" href="https://sojo.church/santa/">
 <meta name="theme-color" content="#140E09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SOJO Church">
-<meta property="og:title" content="We left a light on for you — this Sunday at SOJO">
-<meta property="og:description" content="Come home for Christmas this Sunday, Nov 29 · 9:00 &amp; 11:00 AM · Gibson Mill, Concord. Free pictures with Santa after each service.">
+<meta property="og:title" content="Santa at SOJO — free pictures with Santa this Sunday">
+<meta property="og:description" content="Sunday, Nov 29 · in the atrium after the 9:00 &amp; 11:00 services · Gibson Mill, Concord. Free.">
 <meta property="og:url" content="https://sojo.church/santa/">
 <meta property="og:image" content="https://sojo.church/santa/img/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Coming Home Sunday + Free Pictures with Santa at SOJO","startDate":"2026-11-29T09:00:00-05:00","endDate":"2026-11-29T12:15:00-05:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"SOJO Church at Gibson Mill","address":{"@type":"PostalAddress","streetAddress":"325 McGill Ave NW, Suite 148","addressLocality":"Concord","addressRegion":"NC","postalCode":"28027","addressCountry":"US"}},"organizer":{"@type":"Organization","name":"SOJO Church","url":"https://sojo.church"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://sojo.church/santa/"},"description":"Coming Home, Week 3: The Candle in the Window. Free pictures with Santa in the atrium after the 9:00 and 11:00 AM services.","url":"https://sojo.church/santa/","image":"https://sojo.church/santa/img/social.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Santa at SOJO — Free Pictures with Santa","startDate":"2026-11-29T09:00:00-05:00","endDate":"2026-11-29T12:15:00-05:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"SOJO Church at Gibson Mill","address":{"@type":"PostalAddress","streetAddress":"325 McGill Ave NW, Suite 148","addressLocality":"Concord","addressRegion":"NC","postalCode":"28027","addressCountry":"US"}},"organizer":{"@type":"Organization","name":"SOJO Church","url":"https://sojo.church"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://sojo.church/santa/"},"description":"Free pictures with Santa in the atrium after the 9:00 and 11:00 AM services. Scan the QR code by 5pm to get yours.","url":"https://sojo.church/santa/","image":"https://sojo.church/santa/img/social.jpg"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Sacramento&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -191,6 +191,39 @@ footer b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text
 .ticks{list-style:none;margin:20px 0 0;display:grid;gap:9px}
 .ticks li{display:flex;gap:11px;font-size:15.5px;color:var(--sand)}
 .ticks li:before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:999px;background:var(--ember);margin-top:9px}
+
+/* v3 */
+.w5{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.w5{grid-template-columns:1fr}}
+.wq{background:rgba(248,241,228,.05);border:1px solid rgba(248,241,228,.11);border-radius:18px;padding:26px 24px}
+.wq .k{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:40px;line-height:.9;color:var(--flame);margin-bottom:12px;letter-spacing:.01em}
+.wq h3{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;font-size:21px;line-height:1.15;margin-bottom:8px;color:var(--cream)}
+.wq p{font-size:15.5px;color:var(--sand)}
+.wq p+p{margin-top:10px}
+.wq.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+@media(max-width:820px){.wq.wide{grid-template-columns:1fr}}
+.wq.wide img{border-radius:14px;width:100%}
+.wq a{color:var(--flame)}
+.how{list-style:none;counter-reset:s;margin-top:4px}
+.how li{position:relative;padding-left:40px;margin-top:14px;font-size:15.5px;color:var(--sand)}
+.how li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;
+  font-family:Oswald,sans-serif;font-size:12px;font-weight:600;color:#2B1908;background:linear-gradient(180deg,var(--flame),var(--ember))}
+.how li b{color:var(--cream);font-weight:600}
+#next{background:linear-gradient(180deg,var(--night),var(--bark) 50%,var(--night))}
+.nx{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.nx{grid-template-columns:1fr}}
+.ncard{position:relative;overflow:hidden;border-radius:20px;min-height:460px;border:1px solid rgba(248,241,228,.12);background:var(--bark)}
+.ncard img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.ncard .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,9,.1) 0%,rgba(20,14,9,.55) 40%,rgba(20,14,9,.94) 78%)}
+.ncard .in{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px;padding:28px 26px}
+.ncard .when{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:var(--flame);margin-bottom:10px}
+.ncard h3{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:32px;line-height:1;margin-bottom:10px}
+.ncard p{font-size:15.5px;color:var(--sand);margin-bottom:18px}
+.ncard .times{list-style:none;margin:0 0 20px}
+.ncard .times li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(248,241,228,.16);
+  font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.ncard .times li span{color:var(--ember);letter-spacing:.12em;font-weight:300}
+.ncard .btn{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -203,94 +236,111 @@ footer b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text
 </nav>
 
 <header class="hero2">
-  <img class="hbg" src="img/window.jpg" alt="A single candle glowing in a window at night">
+  <img class="hbg" src="img/window.jpg" alt="Candlelight glowing in a window">
   <div class="hveil"></div>
   <div class="wrap hin">
-    <span class="lab">This Sunday · November 29 · 9:00 &amp; 11:00 AM</span>
-    <span class="scr">We left a</span>
-    <h1 class="disp">Light on.</h1>
-    <p class="lede">A candle in the window used to mean one thing: <b>somebody's expected home.</b> This Sunday, that's you. Come home for Christmas at SOJO, then bring the kids to the atrium for <b>free pictures with Santa.</b></p>
+    <span class="lab">This Sunday · November 29 · after the 9:00 &amp; 11:00</span>
+    <span class="scr">Free pictures with</span>
+    <h1 class="disp">Santa at SOJO.</h1>
+    <p class="lede">Velvet suit, white gloves, a real beard. <b>No sitting fee, no photo package.</b> Come to church, then bring the kids to the atrium for a picture with Santa.</p>
     <div class="cta">
       <a class="btn pyv-cta" href="https://sojo.churchcenter.com/people/forms/484192" target="_blank" rel="noopener">Plan my visit</a>
       <a class="btn ghost sms" data-kw="SANTA" href="sms:+19804402850">Text SANTA</a>
     </div>
-    <p class="note">Takes 30 seconds. We'll be watching for you at the door.</p>
+    <p class="note">Takes 30 seconds. Let us know you might come and we'll be watching for you at the door.</p>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="facts">
-    <div class="fact"><b>When</b><span>Sun, Nov 29</span><i>Santa after the 9:00 &amp; 11:00</i></div>
-    <div class="fact"><b>Where</b><span>Gibson Mill</span><i>325 McGill Ave NW, Concord</i></div>
-    <div class="fact"><b>Cost</b><span>Free</span><i>Scan the QR code by 5pm for your photo</i></div>
-    <div class="fact"><b>Kids</b><span>SOJO Kids open</span><i>Newborn through 5th grade</i></div>
-  </div>
-</div>
-
-<section id="santa">
-  <div class="wrap sgrid">
-    <img src="img/santa.jpg" alt="A family smiling with Santa at SOJO Church last Christmas" width="1000" height="834" loading="lazy">
-    <div>
-      <div class="lab">In the atrium · right after the 9:00 &amp; 11:00</div>
-      <span class="scr" style="font-size:clamp(36px,5vw,52px);display:block;margin:8px 0 -4px">Free pictures with</span>
-      <h2 class="disp" style="font-size:clamp(52px,8vw,92px);margin-bottom:16px">Santa.</h2>
-      <p>Velvet suit, white gloves, a real beard. No sitting fee, no photo package. We take the picture, you scan the QR code by 5pm to get yours, and you go eat lunch.</p>
-      <ul class="ticks">
-        <li>In the atrium after both services, 9:00 and 11:00</li>
-        <li>Our team runs the line so you're not standing in it forever</li>
-        <li>SOJO Kids open for newborns through 5th grade</li>
-        <li>Come for a service, or just come for the picture</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="story">
-  <div class="wrap story">
-    <div class="lab">Why the candle</div>
-    <div class="sechead" style="margin-bottom:22px"><h2 class="disp">Someone&rsquo;s <em>expected.</em></h2></div>
-    <p class="pull">The first step to a welcome home is an open door.</p>
-    <p>This Christmas at SOJO we're talking about coming home. This Sunday is the first Sunday of Advent, and the picture is a candle in the window: the light you leave on for somebody you love who's still on the way.</p><p class="pull" style="margin-top:22px">Before you lit a candle in the window, God lit one in the sky. <span style="display:block;font-size:14px;letter-spacing:.2em;color:var(--ember);margin-top:8px;font-family:Oswald,sans-serif;text-transform:uppercase">Matthew 2:1–12</span></p><p>Wise men followed a star until it stopped over one small, ordinary house. It walked them there. Who kept a light on for you?</p><p>Last year two families came to see Santa. They came back the next Sunday, and they're still here: small groups, baptisms, friendships, people to walk through life with. They only came for a nice picture of the kids.</p>
-    <p>So come get the picture. Stay for the service if you want to. Either way, the light's on.</p>
-  </div>
-</section>
-
-<section id="how">
+<section id="info">
   <div class="wrap">
     <div class="sechead">
-      <div class="lab">How Sunday goes</div>
-      <h2 class="disp">Easy. <em>Promise.</em></h2>
-      <p>First time at SOJO? Here's the whole morning so there are no surprises.</p>
+      <div class="lab">Everything you need to know</div>
+      <h2 class="disp">Santa, <em>start to finish.</em></h2>
     </div>
-    <ol class="steps">
-      <li><h3>Park in the A Lot</h3><p>First on your left off McGill Ave. Our parking team in vests will wave you in — tell them it's your first time.</p></li>
-      <li><h3>Find our door</h3><p>Beside the City Club entrance, under the big SOJO Church sign. Guest Services is at the end of the hallway.</p></li>
-      <li><h3>Check the kids in (or don't)</h3><p>SOJO Kids runs as normal for newborns through 5th grade. Or keep everybody with you for the picture.</p></li>
-      <li><h3>Smile for Santa</h3><p>He's in the atrium right after the service. Our team runs the line, and you scan the QR code by 5pm to get your photo.</p></li>
-    </ol>
-  </div>
-</section>
+    <div class="w5">
 
-<section id="find">
-  <div class="wrap">
-    <div class="sechead">
-      <div class="lab">Gibson Mill · 325 McGill Ave NW, Suite 148</div>
-      <h2 class="disp">Where we <em>are.</em></h2>
-      <p>Gibson Mill is big, and the first time you pull in it can feel like you're in the wrong place. You're not.</p>
-    </div>
-    <div class="findwrap">
-      <img src="/christmas/img/parking-map.jpg" alt="Parking map of Gibson Mill showing the A, B and C lots off McGill Ave and the SOJO Church entrance" loading="lazy">
-      <div>
-        <ol class="heads">
-          <li><b>Enter from McGill Ave.</b> If your map app gets confused, search "Gibson Mill Concord."</li>
-          <li><b>A Lot</b> is for first-time guests and families with little ones. <b>B Lot</b> (the grass field) is for everybody else.</li>
-          <li><b>Our door is beside the City Club entrance</b>, under the SOJO Church sign at the top of the building.</li>
-          <li><b>Give yourself ten extra minutes.</b> Saturday's Christmas Market leaves the Mill busy all weekend.</li>
-        </ol>
-        <div class="cta">
-          <a class="btn" href="https://maps.google.com/?q=325+McGill+Ave+NW+Suite+148+Concord+NC+28027" target="_blank" rel="noopener">Open in Maps</a>
+      <div class="wq wide">
+        <img src="img/santa.jpg" alt="A family smiling with Santa at SOJO Church last Christmas" width="1000" height="834" loading="lazy">
+        <div>
+          <div class="k">What</div>
+          <h3>Free pictures with Santa</h3>
+          <p>The real deal: velvet suit, white gloves, actual beard. Our team runs the line so you're not standing in it with a toddler who lost interest ten minutes ago.</p>
+          <p>No sitting fee. No photo package. Nobody selling you an 8x10 in a cardboard frame. Scan the QR code by 5pm and the picture is yours.</p>
         </div>
       </div>
+
+      <div class="wq">
+        <div class="k">When</div>
+        <h3>Sunday, November 29</h3>
+        <p>Right after the <b style="color:var(--cream)">9:00</b> and the <b style="color:var(--cream)">11:00</b> service. Come to whichever one fits nap time.</p>
+      </div>
+
+      <div class="wq">
+        <div class="k">Where</div>
+        <h3>The atrium at SOJO, Gibson Mill</h3>
+        <p>325 McGill Ave NW, Suite 148, Concord. Our door is beside the City Club entrance, under the SOJO Church sign. <a href="https://maps.google.com/?q=325+McGill+Ave+NW+Suite+148+Concord+NC+28027" target="_blank" rel="noopener">Open in Maps →</a></p>
+      </div>
+
+      <div class="wq">
+        <div class="k">Why</div>
+        <h3>Because a church should feel like home</h3>
+        <p>We want to be a family for this city, not a building you drive past. Last year two families came to see Santa. They came back the next Sunday, and they're still here: small groups, baptisms, friendships.</p>
+        <p>They only came for a picture. That's all we're asking of you too.</p>
+      </div>
+
+      <div class="wq">
+        <div class="k">How</div>
+        <h3>Easy. Promise.</h3>
+        <ol class="how">
+          <li><b>Plan your visit</b> so we know to watch for you.</li>
+          <li><b>Park in the A Lot,</b> first on your left off McGill Ave. It's saved for first-time guests.</li>
+          <li><b>Check the kids in</b> to SOJO Kids (newborn–5th grade), or keep them with you.</li>
+          <li><b>Head to the atrium</b> after the service and scan the QR code by 5pm.</li>
+        </ol>
+      </div>
+
+    </div>
+    <div class="cta" style="margin-top:30px">
+      <a class="btn pyv-cta" href="https://sojo.churchcenter.com/people/forms/484192" target="_blank" rel="noopener">Plan my visit</a>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="lab">Then come back for these</div>
+      <h2 class="disp">Christmas <em>at SOJO.</em></h2>
+      <p>Santa is the start. Here's where the season goes from here, and every one of them is for the whole family.</p>
+    </div>
+    <div class="nx">
+      <article class="ncard">
+        <img src="/christmas/img/p-candlefeat.jpg" alt="The whole room holding candles at a SOJO candlelight service" loading="lazy">
+        <div class="sc"></div>
+        <div class="in">
+          <div class="when">December 11 &amp; 13</div>
+          <h3>Candlelight Christmas</h3>
+          <p>Carolers in the atrium, a candle for everyone, and the oldest story told plainly.</p>
+          <ul class="times">
+            <li>Friday, Dec 11<span>6:30 PM</span></li>
+            <li>Sunday, Dec 13<span>9:00 &amp; 11:00 AM</span></li>
+          </ul>
+          <a class="btn sms" data-kw="CHRISTMAS" href="sms:+19804402850">Save your seat</a>
+        </div>
+      </article>
+      <article class="ncard">
+        <img src="/christmas/img/p-eve.jpg" alt="A woman holding a lit candle on Christmas Eve at SOJO" loading="lazy">
+        <div class="sc"></div>
+        <div class="in">
+          <div class="when">Thursday, December 24</div>
+          <h3>Christmas Eve Candlelight</h3>
+          <p>One service, about an hour. Candles, carols, kids stay with you, and you're home before the night is over.</p>
+          <ul class="times">
+            <li>Christmas Eve<span>6:00 PM</span></li>
+          </ul>
+          <a class="btn" href="https://sojo.churchcenter.com/registrations/events/3885782" target="_blank" rel="noopener">Save your seat</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -301,20 +351,20 @@ footer b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text
       <div class="lab">Good questions</div>
       <h2 class="disp">Before you <em>come.</em></h2>
     </div>
-    <details open><summary>Do I have to stay for church?</summary><p>Nope. Come for a service, or just come for the picture. Both are fine, and nobody will make it weird.</p></details>
-    <details><summary>Does it really cost nothing?</summary><p>Really. No sitting fee, no photo package, nobody selling you an 8x10 in a cardboard frame. Scan the QR code by 5pm and the photo is yours.</p></details>
-    <details><summary>Which time should we come?</summary><p>Santa is in the atrium right after both services, the 9:00 and the 11:00. Pick whichever fits nap time.</p></details>
-    <details><summary>What about the kids during the service?</summary><p>SOJO Kids is running as normal for newborns through 5th grade, with a safe check-in. First-time families check in at the guest station outside the SOJO Kids entrance.</p></details>
+    <details open><summary>Do I have to stay for church?</summary><p>We'd love to have you in the service, and Santa is right there in the atrium when it lets out. But if you just want the picture, come for the picture. Nobody will make it weird.</p></details>
+    <details><summary>Does it really cost nothing?</summary><p>Really. No sitting fee and no photo package. Scan the QR code by 5pm and the photo is yours.</p></details>
+    <details><summary>Which service should we come to?</summary><p>Either one. Santa is in the atrium right after the 9:00 and right after the 11:00.</p></details>
+    <details><summary>What about the kids during the service?</summary><p>SOJO Kids runs as normal for newborns through 5th grade, with a safe check-in. First-time families check in at the guest station outside the SOJO Kids entrance.</p></details>
     <details><summary>What should we wear?</summary><p>Whatever you'd wear for a Christmas card. Matching pajamas are welcome. So are jeans.</p></details>
-    <details><summary>Can grandparents come too?</summary><p>Bring everybody. Grandparents, cousins, the in-laws who are in town for Thanksgiving. The more, the better the picture.</p></details>
+    <details><summary>Can grandparents come too?</summary><p>Bring everybody. The more people, the better the picture.</p></details>
   </div>
 </section>
 
 <section id="go">
   <div class="wrap">
     <div class="lab">See you Sunday</div>
-    <h2 class="disp">Come home.</h2>
-    <p>Tell us you're coming and we'll be watching for you at the door. Park in the A Lot up front — it's saved for first-time guests.</p>
+    <h2 class="disp">Bring the kids.</h2>
+    <p>Let us know you might come and we'll be watching for you at the door. Park in the A Lot up front. It's saved for first-time guests.</p>
     <div class="cta">
       <a class="btn dark pyv-cta" href="https://sojo.churchcenter.com/people/forms/484192" target="_blank" rel="noopener">Plan my visit</a>
       <a class="btn ghost sms" data-kw="SANTA" href="sms:+19804402850">Text SANTA</a>
@@ -336,13 +386,12 @@ footer b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text
   <a class="btn pyv-cta" href="https://sojo.churchcenter.com/people/forms/484192" target="_blank" rel="noopener">Plan my visit</a>
   <a class="btn ghost sms" data-kw="SANTA" href="sms:+19804402850">Text</a>
 </div>
-
 <script>
 (function(){
   // Text SANTA: iOS wants "&body=", Android wants "?body=".
   var ua=navigator.userAgent||'', ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  var body=encodeURIComponent('SANTA - Tell me about Santa at SOJO this Sunday. My name is ');
-  [].forEach.call(document.querySelectorAll('a.sms'),function(a){ a.href='sms:+19804402850'+(ios?'&':'?')+'body='+body; });
+  var MSG={SANTA:'SANTA - Tell me about Santa at SOJO this Sunday. My name is ',CHRISTMAS:'CHRISTMAS - Save me a seat for Candlelight Christmas at SOJO. My name is '};
+  [].forEach.call(document.querySelectorAll('a.sms'),function(a){ var k=a.getAttribute('data-kw')||'SANTA'; a.href='sms:+19804402850'+(ios?'&':'?')+'body='+encodeURIComponent(MSG[k]||MSG.SANTA); });
 
   function track(name){
     if(window.gtag) gtag('event',name,{page:'santa'});
