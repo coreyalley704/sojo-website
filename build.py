@@ -441,6 +441,23 @@ if(n&&window.gtag)gtag('event',n,{{link_url:a.href||'',link_text:(a.textContent|
 </body>
 </html>'''
 
+# Google requires startDate on every Event (Search Console, Nov 28 2026). The weekly
+# services keep their eventSchedule, and also carry the next upcoming Sunday as a
+# concrete startDate/endDate, computed at build time. Rebuild weekly to keep it fresh.
+def _next_sunday_iso(hh, mm, minutes=75):
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/New_York")
+    now = _dt.datetime.now(tz)
+    d = now.date() + _dt.timedelta(days=(6 - now.weekday()) % 7)
+    start = _dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz)
+    if start + _dt.timedelta(minutes=minutes) <= now:
+        start += _dt.timedelta(days=7)
+    end = start + _dt.timedelta(minutes=minutes)
+    return start.isoformat(), end.isoformat()
+SUN9_START, SUN9_END = _next_sunday_iso(9, 0)
+SUN11_START, SUN11_END = _next_sunday_iso(11, 0)
+SERVICE_IMG = "https://sojo.church/assets/img/social.jpg"
+
 LD = f'''<script type="application/ld+json">{{
 "@context":"https://schema.org","@graph":[
 {{"@type":"Church","@id":"https://sojo.church/#church","name":"SOJO Church",
@@ -456,8 +473,8 @@ LD = f'''<script type="application/ld+json">{{
 "openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"12:30"}}],
 "logo":"https://sojo.church/assets/icons/icon-512.png","image":"https://sojo.church/assets/img/social.jpg",
 "hasMap":"https://www.google.com/maps/search/?api=1&query=SOJO+Church+325+McGill+Ave+NW+Suite+148+Concord+NC+28027"}},
-{{"@type":"Event","@id":"https://sojo.church/#sunday-0900","name":"Sunday Service at SOJO Church (9am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"09:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
-{{"@type":"Event","@id":"https://sojo.church/#sunday-1100","name":"Sunday Service at SOJO Church (11am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"11:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
+{{"@type":"Event","@id":"https://sojo.church/#sunday-0900","name":"Sunday Service at SOJO Church (9am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"startDate":"{SUN9_START}","endDate":"{SUN9_END}","image":"{SERVICE_IMG}","eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"09:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
+{{"@type":"Event","@id":"https://sojo.church/#sunday-1100","name":"Sunday Service at SOJO Church (11am)","description":"Live worship, a Bible message for real life, and SOJO Kids for birth through 5th grade. Casual dress, about 75 minutes.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{{"@id":"https://sojo.church/#church"}},"organizer":{{"@id":"https://sojo.church/#church"}},"startDate":"{SUN11_START}","endDate":"{SUN11_END}","image":"{SERVICE_IMG}","eventSchedule":{{"@type":"Schedule","repeatFrequency":"P1W","byDay":"https://schema.org/Sunday","startTime":"11:00:00","duration":"PT75M","scheduleTimezone":"America/New_York"}},"url":"https://sojo.church/plan-a-visit.html"}},
 {{"@type":"WebSite","@id":"https://sojo.church/#website","url":"https://sojo.church/","name":"SOJO Church","publisher":{{"@id":"https://sojo.church/#church"}}}}
 ]}}</script>'''
 
