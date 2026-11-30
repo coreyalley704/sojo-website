@@ -324,19 +324,19 @@ p{margin:0}
 @media (min-width:760px){.near-cards{grid-template-columns:1fr 1fr}}
 .duo.one{grid-template-columns:1fr}.duo.one img{aspect-ratio:3/2;object-position:50% 30%}
 
-/* letter: PC's photo shown clean, words beside it on desktop */
-.letter{background:var(--stock)}
-.letter-grid{display:grid;gap:0;padding-block:0 84px}
-.pc-photo{margin:0 calc(-1*max(22px,env(safe-area-inset-left,0px)));position:relative;aspect-ratio:4/5;overflow:hidden}
-.pc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.pc-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(251,249,244,0),#FBF9F4)}
-.letter-text{position:relative;margin-top:-34px;max-width:680px}
+/* letter: PC full-bleed behind his words */
+.letter{position:relative;overflow:hidden;isolation:isolate;background:var(--stock)}
+.letter .lbg{position:absolute;left:0;right:0;top:0;width:100%;height:150vw;max-height:900px;object-fit:cover;object-position:50% 30%;z-index:-2}
+.letter::after{content:"";position:absolute;left:0;right:0;top:0;height:min(150vw,900px);z-index:-1;background:linear-gradient(180deg,rgba(251,249,244,0) 0%,rgba(251,249,244,0) 48%,rgba(251,249,244,.75) 72%,#FBF9F4 92%)}
+.letter-in{padding-top:min(112vw,680px);padding-bottom:84px}
+.letter-text{position:relative;max-width:640px;text-shadow:0 0 12px rgba(251,249,244,.7)}
 .letter-text .salute{margin-bottom:18px}
 @media (min-width:900px){
-  .letter-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start;padding-block:96px 104px}
-  .pc-photo{margin:0;position:sticky;top:32px;aspect-ratio:4/5;border:1px solid var(--rule)}
-  .pc-photo::after{display:none}
-  .letter-text{margin-top:0}
+  .letter{min-height:min(110vh,1080px)}
+  .letter .lbg{left:auto;width:58%;height:100%;max-height:none;object-position:50% 28%}
+  .letter::after{height:100%;background:linear-gradient(90deg,#FBF9F4 0%,#FBF9F4 40%,rgba(251,249,244,.86) 47%,rgba(251,249,244,0) 62%)}
+  .letter-in{padding-block:110px 110px}
+  .letter-text{max-width:560px}
 }
 /* desktop: bigger type */
 @media (min-width:1024px){
@@ -430,8 +430,8 @@ p{margin:0}
 </section>
 
 <section class="letter" aria-labelledby="letter-h">
-  <div class="in letter-grid">
-    <figure class="pc-photo"><img src="img/letter-pc.jpg" alt="PC preaching beside the Advent table on a Sunday at Gibson Mill" style="object-position:50% 40%"></figure>
+  <img class="lbg" src="img/d-letter-candle.jpg" alt="PC holding up a lit candle while preaching on the first Sunday of Make Room">
+  <div class="in letter-in">
     <div class="letter-text">
       <p class="salute" id="letter-h">SOJO,</p>
       <p class="txt">The first Christmas almost didn't have a place to happen. Mary and Joseph knocked, and the answer was no. No room. So the Son of God was laid in a feeding trough, because nobody made space for Him.</p>
