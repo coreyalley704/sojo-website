@@ -233,16 +233,18 @@ p{margin:0}
 /* PHOTO PANELS: full-bleed SOJO photos with the words laid over them.
    night = evergreen gradient rising from the bottom, ivory type; cream = the photo dissolves into ivory stock, evergreen type. */
 .panel{position:relative;overflow:hidden;isolation:isolate;min-height:min(94svh,860px);display:flex;flex-direction:column;justify-content:flex-end}
-.panel .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85)}
+.panel .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.95)}
 .panel::after{content:"";position:absolute;inset:0;z-index:-1}
 .panel .in{width:100%;padding-block:120px 64px}
 .night{background:var(--ever-deep);color:var(--ivory)}
-.night::after{background:linear-gradient(180deg,rgba(20,43,35,.25) 0%,rgba(20,43,35,.05) 28%,rgba(20,43,35,.55) 55%,rgba(20,43,35,.93) 80%,#142B23 100%)}
+.night::after{background:linear-gradient(180deg,rgba(20,43,35,0) 0%,rgba(20,43,35,0) 42%,rgba(20,43,35,.42) 62%,rgba(20,43,35,.82) 84%,#142B23 100%)}
+.night .in{text-shadow:0 1px 16px rgba(20,43,35,.6)}
 .night .eyebrow,.night .num{color:var(--gold-lt)}
 .night .h em{color:var(--gold-lt)}
 .night .txt,.night .lede{color:var(--on-ever)}
 .cream{background:var(--ivory);color:var(--ink)}
-.cream::after{background:linear-gradient(180deg,rgba(246,243,236,0) 0%,rgba(246,243,236,0) 30%,rgba(246,243,236,.72) 58%,rgba(246,243,236,.97) 76%,#F6F3EC 100%)}
+.cream::after{background:linear-gradient(180deg,rgba(246,243,236,0) 0%,rgba(246,243,236,0) 44%,rgba(246,243,236,.6) 64%,rgba(246,243,236,.9) 82%,#F6F3EC 100%)}
+.cream .in{text-shadow:0 0 10px rgba(246,243,236,.55)}
 .cream .num{color:var(--gold)}
 .cream .txt{color:var(--ink)}
 .num{font:italic 400 30px/1 var(--serif);margin:0 0 6px}
@@ -253,17 +255,12 @@ p{margin:0}
 /* hero */
 .hero{text-align:center;min-height:min(100svh,940px)}
 .hero .bg{object-position:40% 45%}
-.hero::after{background:linear-gradient(180deg,rgba(20,43,35,.78) 0%,rgba(20,43,35,.45) 30%,rgba(20,43,35,.55) 55%,rgba(20,43,35,.92) 82%,#142B23 100%)}
+.hero::after{background:linear-gradient(180deg,rgba(20,43,35,.5) 0%,rgba(20,43,35,.12) 26%,rgba(20,43,35,.28) 55%,rgba(20,43,35,.82) 84%,#142B23 100%)}
 .hero .in{display:flex;flex-direction:column;align-items:center;padding-block:56px 60px}
 .hero .sky{margin:16px 0 -24px}
 .hero .title{margin-top:0}
 .hero .dates{margin-top:6px;font:400 13px/1.5 var(--caps);letter-spacing:.26em;text-transform:uppercase;color:var(--on-ever-muted)}
 /* letter */
-.letter{min-height:min(84svh,760px)}
-.letter .bg{object-position:45% 25%}
-.letter .in{padding-bottom:10px}
-.letter-rest{background:var(--ivory)}
-.letter-rest .in{padding-block:6px 84px}
 /* room details */
 .detail{background:var(--ivory)}
 .detail .in{padding-block:4px 72px}
@@ -310,7 +307,7 @@ p{margin:0}
 .progress p span{display:block;font-size:13px;margin-top:4px}
 .video{margin:0 0 28px}
 .frame16{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--rule);background:var(--ever-deep)}
-.frame16 img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.7)}
+.frame16 img{width:100%;height:100%;object-fit:cover;opacity:.82;filter:saturate(.9)}
 .frame16 .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1.5px solid var(--gold-lt);background:rgba(20,43,35,.55)}
 .frame16 .play::after{content:"";position:absolute;left:27px;top:21px;border-left:18px solid var(--gold-lt);border-top:13px solid transparent;border-bottom:13px solid transparent}
 .frame16 .soon{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 12px/1 var(--caps);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt)}
@@ -326,6 +323,56 @@ p{margin:0}
 .nc p{color:var(--muted)}
 @media (min-width:760px){.near-cards{grid-template-columns:1fr 1fr}}
 .duo.one{grid-template-columns:1fr}.duo.one img{aspect-ratio:3/2;object-position:50% 30%}
+
+/* letter: PC's photo shown clean, words beside it on desktop */
+.letter{background:var(--stock)}
+.letter-grid{display:grid;gap:0;padding-block:0 84px}
+.pc-photo{margin:0 calc(-1*max(22px,env(safe-area-inset-left,0px)));position:relative;aspect-ratio:4/5;overflow:hidden}
+.pc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pc-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(251,249,244,0),#FBF9F4)}
+.letter-text{position:relative;margin-top:-34px;max-width:680px}
+.letter-text .salute{margin-bottom:18px}
+@media (min-width:900px){
+  .letter-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start;padding-block:96px 104px}
+  .pc-photo{margin:0;position:sticky;top:32px;aspect-ratio:4/5;border:1px solid var(--rule)}
+  .pc-photo::after{display:none}
+  .letter-text{margin-top:0}
+}
+/* desktop: bigger type */
+@media (min-width:1024px){
+  body{font-size:19.5px}
+  .in{max-width:1160px}
+  .narrow{max-width:780px}
+  .eyebrow{font-size:15px}
+  .h{font-size:clamp(76px,6.6vw,108px)}
+  .panel .txt{font-size:23px;max-width:44ch}
+  .num{font-size:36px}
+  .amt{font-size:56px}
+  .plain{font-size:23px;max-width:36ch}
+  .hero .dates{font-size:15px}
+  .verse blockquote{font-size:48px}
+  .salute{font-size:52px}
+  .pull{font-size:58px}
+  .sign{font-size:17px}.sign b{font-size:48px}
+  .goal b{font-size:72px}.goal span{font-size:15px}
+  .progress p{font-size:17px}.progress p b{font-size:26px}.progress p span{font-size:15px}
+  .toc a{font-size:34px}.toc i{font-size:24px}
+  .items{font-size:18px}.items b{font-size:20px}
+  .items.bullets{font-size:21px}
+  .student figcaption,.video figcaption{font-size:16px}
+  .story-q p{font-size:31px}.story-q cite{font-size:32px}
+  .partners{font-size:18px}
+  .ladder b{font-size:30px;flex-basis:104px}
+  .whole b{font-size:50px}.whole span{font-size:17px}
+  .reach .addr{font-size:34px}
+  .way h3{font-size:17px}
+  .when b{font-size:34px}.when .eve{font-size:48px}.when span{font-size:17px}
+  .nc h3{font-size:32px}
+  .cline .val{font-size:30px}
+  .copy{font-size:13px}
+  .mark b{font-size:30px}.mark span{font-size:13px}
+  .btn{font-size:15px;min-height:58px}
+}
 </style>
 <!-- Metricool web analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"137c1c1027cfbe0b8606e7c1bfe8e140"})});</script>
@@ -365,15 +412,13 @@ p{margin:0}
   </div>
 </section>
 
-<section class="letter panel cream" aria-labelledby="letter-h">
-  <img class="bg" src="img/letter-pc-preaching.jpg" alt="PC preaching beside the Advent table on a Sunday at Gibson Mill">
-  <div class="in narrow">
+<section class="letter" aria-labelledby="letter-h">
+  <div class="in letter-grid">
+    <figure class="pc-photo"><img src="img/letter-pc.jpg" alt="PC preaching beside the Advent table on a Sunday at Gibson Mill" style="object-position:50% 40%"></figure>
+    <div class="letter-text">
       <p class="salute" id="letter-h">SOJO,</p>
       <p class="txt">The first Christmas almost didn't have a place to happen. Mary and Joseph knocked, and the answer was no. No room. So the Son of God was laid in a feeding trough, because nobody made space for Him.</p>
-  </div>
-</section>
-<section class="letter-rest" aria-label="PC's letter, continued">
-  <div class="in narrow">
+
       <p class="txt">Every one of us has a door. Every Christmas, Jesus is still knocking. So are people: a student who has never had a place of their own at church, a neighbor one invitation away from coming home, a church planter starting from nothing.</p>
       <div class="orn"><i></i></div>
       <p class="pull">Who is still waiting on someone to <em>make room?</em></p>
@@ -383,6 +428,7 @@ p{margin:0}
       </div>
       <p class="txt" style="margin-top:22px">Look at what God has already done in our first season at Gibson Mill. This Christmas, I believe He's asking us to open the door a little wider.</p>
       <p class="sign"><b>PC</b>Corey Alley, Lead Pastor</p>
+    </div>
   </div>
 </section>
 
