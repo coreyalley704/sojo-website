@@ -76,7 +76,14 @@ p{margin:0}
 /* HERO */
 .hero{text-align:center}
 .hero .in{padding-block:64px 64px;display:flex;flex-direction:column;align-items:center}
-.arch{width:min(76vw,380px);aspect-ratio:3/3.6;border-radius:50% 50% 0 0/40% 40% 0 0;overflow:hidden;outline:1.5px solid var(--gold-lt);outline-offset:9px;margin:36px 0 10px}
+.sky{position:relative;z-index:2;width:min(46vw,210px);margin:22px 0 calc(-1 * min(26vw,118px))}
+.star{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px rgba(237,214,160,.55))}
+@media (prefers-reduced-motion:no-preference){.star{animation:glint 6s ease-in-out infinite}}
+@keyframes glint{0%,100%{filter:drop-shadow(0 0 12px rgba(237,214,160,.45))}50%{filter:drop-shadow(0 0 22px rgba(237,214,160,.8))}}
+.arch{position:relative;z-index:1;width:min(76vw,380px);aspect-ratio:3/3.6;border-radius:50% 50% 0 0/40% 40% 0 0;overflow:hidden;outline:1.5px solid var(--gold-lt);outline-offset:9px;margin:0 0 10px}
+.beneath{margin:22px 0 26px;font:italic 400 18px/1.4 var(--serif);color:var(--on-ever-muted);max-width:30ch}
+.beneath span{display:block;margin-top:8px;font:500 12px/1 var(--caps);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt)}
+.eve-star{display:block;width:44px;height:auto;margin:0 0 10px;filter:drop-shadow(0 0 8px rgba(237,214,160,.5))}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;filter:saturate(.8)}
 .title{font:200 clamp(104px,30vw,210px)/.8 var(--caps);letter-spacing:.06em;text-transform:uppercase;margin:0;padding-left:.06em;color:var(--ivory)}
 .title span{display:block;color:var(--gold-lt)}
@@ -230,8 +237,27 @@ p{margin:0}
 <header class="hero dark frame" id="top">
   <div class="in">
     <p class="eyebrow">Christmas Offering · 2026</p>
+    <div class="sky" aria-hidden="true">
+      <svg class="star" viewBox="0 0 100 164" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="halo" cx="50" cy="62" r="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F3E3BC" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#D6BE8C" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#D6BE8C" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="0" y2="164" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#E9D7AC"/>
+            <stop offset=".38" stop-color="#F6EBCB"/>
+            <stop offset="1" stop-color="#D6BE8C" stop-opacity=".25"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="62" r="46" fill="url(#halo)"/>
+        <polygon fill="url(#ray)" points="50.0,2.0 51.6,58.1 60.6,51.4 53.9,60.4 84.0,62.0 53.9,63.6 60.6,72.6 51.6,65.9 50.0,162.0 48.4,65.9 39.4,72.6 46.1,63.6 16.0,62.0 46.1,60.4 39.4,51.4 48.4,58.1"/>
+        <circle cx="50" cy="62" r="2.6" fill="#FFF8E6"/>
+      </svg>
+    </div>
     <div class="arch"><img src="img/cover-boxes.jpg" alt="SOJO kids sitting beside stacks of Christmas shoebox gifts"></div>
-    <div class="orn c"><i></i></div>
+    <p class="beneath">"It led them until it came and stopped above the place where the child was."<span>Matthew 2:9</span></p>
     <h1 class="title">Make<span>Room</span></h1>
     <p class="sig">SOJO Church</p>
     <p class="dates">Nov 29 to Christmas Eve</p>
@@ -376,7 +402,7 @@ p{margin:0}
       <p class="txt">Every home can do something. Every gift has a name behind it.</p>
       <div class="when">
         <div><p class="eyebrow">Begins</p><b>Sunday, November 29</b></div>
-        <div><p class="eyebrow">We give it together</p><b class="eve">Christmas Eve</b><span>Thursday, December 24 · 6pm · The Kettle Room</span></div>
+        <div><svg class="eve-star" viewBox="0 0 100 164" aria-hidden="true"><polygon fill="#E9D7AC" points="50.0,2.0 51.6,58.1 60.6,51.4 53.9,60.4 84.0,62.0 53.9,63.6 60.6,72.6 51.6,65.9 50.0,162.0 48.4,65.9 39.4,72.6 46.1,63.6 16.0,62.0 46.1,60.4 39.4,51.4 48.4,58.1"/></svg><p class="eyebrow">We give it together</p><b class="eve">Christmas Eve</b><span>Thursday, December 24 · 6pm · The Kettle Room</span></div>
       </div>
       <p class="sign" style="margin-top:34px">Love you, SOJO.<b style="margin:8px 0 0">PC</b></p>
     </div>
