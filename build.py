@@ -4051,7 +4051,7 @@ def _verify(pages):
 # so standalone/hello/index.html is served at sojo.church/hello.
 # They live here (not hand-dropped in docs/) because build_dist() wipes docs/.
 STANDALONE = os.path.join(SRC, 'standalone')
-STANDALONE_SLUGS = ['hello', 'christmas']   # also added to sitemap
+STANDALONE_SLUGS = ['hello', 'christmas', 'makeroom']   # also added to sitemap
 
 
 def copy_standalone():

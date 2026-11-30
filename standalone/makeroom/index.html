@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make Room · SOJO Church Christmas Offering 2026</title>
+<meta name="description" content="SOJO Church's Christmas Offering 2026. Four rooms we're making this Christmas at Gibson Mill in Concord, NC, our $79,500 goal, and how to give.">
+<link rel="canonical" href="https://sojo.church/makeroom/">
+<meta name="theme-color" content="#1C3A30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SOJO Church">
+<meta property="og:title" content="Make Room · SOJO Christmas Offering">
+<meta property="og:description" content="Four rooms we're making this Christmas, and how to give. We give it together on Christmas Eve.">
+<meta property="og:url" content="https://sojo.church/makeroom/">
+<meta property="og:image" content="https://sojo.church/makeroom/img/cover-boxes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&family=Big+Shoulders+Display:wght@200;300;500&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+/* LAYOUT: the brochure's engraved Christmas card, unfolded into one phone-first scroll. Ivory stock and evergreen panels alternate;
+   fine gold double rules frame the key panels, photos sit in thin gold borders like prints, a small four-point star between short rules.
+   Deliberately single-look: every color below is set explicitly. */
+:root{
+  color-scheme:light;
+  --ivory:#F6F3EC; --stock:#FBF9F4; --ever:#1C3A30; --ever-deep:#142B23;
+  --ink:#24302A; --muted:#58645D; --gold:#B4955A; --gold-lt:#D6BE8C;
+  --rule:rgba(180,149,90,.55); --rule-lt:rgba(214,190,140,.5); --on-ever:#E4E1D8; --on-ever-muted:#CFCBC1;
+  --serif:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --caps:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --sans:'Jost','Futura','Avenir Next',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.in{max-width:1000px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.narrow{max-width:680px}
+.dark{background:var(--ever);color:var(--ivory)}
+
+/* type */
+.eyebrow{font:500 13px/1.2 var(--caps);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0}
+.dark .eyebrow{color:var(--gold-lt)}
+.h{font:400 clamp(42px,11vw,72px)/1.04 var(--serif);margin:12px 0 0;letter-spacing:-.01em;text-wrap:balance}
+.h em{font-style:italic;color:var(--gold)}
+.dark .h em{color:var(--gold-lt)}
+.lede{margin-top:18px;max-width:54ch;color:var(--muted)}
+.dark .lede,.dark .txt{color:var(--on-ever)}
+.orn{display:flex;align-items:center;gap:12px;margin:34px 0}
+.orn::before,.orn::after{content:"";height:1px;flex:0 0 44px;background:var(--gold)}
+.orn i{width:13px;aspect-ratio:1;background:var(--gold);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.dark .orn i,.dark .orn::before,.dark .orn::after{background:var(--gold-lt)}
+.orn.c{justify-content:center}
+.frame{position:relative}
+.frame::before{content:"";position:absolute;inset:14px;border:3px double var(--rule);pointer-events:none}
+.dark.frame::before,.dark .frame::before{border-color:var(--rule-lt)}
+.print{border:1px solid var(--rule);padding:7px;background:var(--stock)}
+.print img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+.dark .print{background:transparent;border-color:var(--rule-lt)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:2px;background:var(--gold-lt);color:var(--ever-deep);font:500 14px/1 var(--caps);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .15s ease}
+.btn:hover{background:var(--ivory)}
+.btn.line{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule-lt)}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--gold-lt)}
+.btn.ever{background:var(--ever);color:var(--ivory)}
+.btn.ever:hover{background:var(--ever-deep)}
+
+/* HERO */
+.hero{text-align:center}
+.hero .in{padding-block:64px 64px;display:flex;flex-direction:column;align-items:center}
+.arch{width:min(76vw,380px);aspect-ratio:3/3.6;border-radius:50% 50% 0 0/40% 40% 0 0;overflow:hidden;outline:1.5px solid var(--gold-lt);outline-offset:9px;margin:36px 0 10px}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;filter:saturate(.8)}
+.title{font:200 clamp(104px,30vw,210px)/.8 var(--caps);letter-spacing:.06em;text-transform:uppercase;margin:0;padding-left:.06em;color:var(--ivory)}
+.title span{display:block;color:var(--gold-lt)}
+.hero .sig{font:italic 400 22px/1.2 var(--serif);color:var(--on-ever);margin-top:18px}
+.hero .dates{margin-top:22px;font:400 14px/1.5 var(--caps);letter-spacing:.26em;text-transform:uppercase;color:var(--on-ever-muted)}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+
+/* VERSE */
+.verse .in{padding-block:84px 84px;text-align:center}
+.verse blockquote{margin:22px 0 0;font:italic 400 clamp(26px,6.6vw,40px)/1.36 var(--serif);text-wrap:balance}
+.verse blockquote b{display:block;font-weight:400;color:var(--ever);margin-top:14px}
+
+/* LETTER */
+.letter{background:var(--stock)}
+.letter .grid{display:grid;gap:40px;padding-block:80px 84px;align-items:start}
+.letter .print{max-width:440px;aspect-ratio:4/4.6}
+.letter .print img{object-position:40% 30%}
+.salute{font:italic 400 40px/1 var(--serif);color:var(--ever);margin-bottom:22px}
+.txt{max-width:60ch}
+.txt+.txt{margin-top:16px}
+.pull{font:italic 400 clamp(32px,8.4vw,46px)/1.16 var(--serif);color:var(--ever);margin:0;text-wrap:balance}
+.pull em{color:var(--gold)}
+.story{margin-top:28px;padding:22px 0 0;border-top:1px solid var(--rule);color:var(--muted)}
+.story .eyebrow{margin-bottom:10px}
+.sign{margin-top:30px;font:300 15px/1.3 var(--sans);color:var(--muted)}
+.sign b{display:block;font:italic 400 40px/1 var(--serif);color:var(--gold);margin-bottom:6px}
+
+/* ROOMS */
+.rooms .in{padding-block:84px 90px}
+.goal{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:30px;padding:16px 0;border-block:1px solid var(--rule)}
+.goal span{font:500 13px/1 var(--caps);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.goal b{font:500 clamp(40px,10vw,56px)/1 var(--serif);color:var(--ever);font-variant-numeric:lining-nums tabular-nums}
+.room-list{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:34px}
+.rh{display:flex;align-items:baseline;gap:10px}
+.rh i{font:italic 400 22px/1 var(--serif);color:var(--gold);flex:0 0 34px}
+.rh h3{font:500 clamp(23px,6vw,30px)/1.1 var(--serif);color:var(--ever);margin:0}
+.rh .lead{flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px);min-width:14px}
+.rh em{font:500 clamp(21px,5.6vw,28px)/1 var(--serif);font-style:normal;color:var(--ever);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.room-list p{margin:10px 0 0 44px;color:var(--muted);max-width:60ch}
+.items{list-style:none;margin:14px 0 0 44px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.items li{display:flex;align-items:baseline;gap:8px}
+.items .lead{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px);min-width:12px}
+.items b{font:500 16px/1 var(--serif);color:var(--ever);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.rooms .ladder{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule);display:grid;gap:10px}
+.ladder p{display:flex;gap:16px;align-items:baseline}
+.ladder b{font:500 24px/1 var(--serif);color:var(--gold);flex:0 0 84px;font-variant-numeric:lining-nums}
+
+/* LARGER GIFTS */
+.large .in{padding-block:92px 96px}
+.large .inner{padding:44px 26px 40px}
+.whole{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+.whole li{display:grid;gap:8px;align-content:start;padding-top:16px;border-top:1px solid var(--rule-lt)}
+.whole b{font:400 clamp(30px,8vw,42px)/1 var(--serif);color:var(--gold-lt);font-variant-numeric:lining-nums tabular-nums}
+.whole span{font-size:15px;line-height:1.5;color:var(--on-ever)}
+.facts{margin-top:44px;display:grid;gap:26px}
+.facts .eyebrow{margin-bottom:8px}
+.facts p{color:var(--on-ever);max-width:56ch}
+.reach{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:20px 0;border-block:1px solid var(--rule-lt)}
+.reach .eyebrow{margin-bottom:6px}
+.reach .addr{font:italic 400 clamp(22px,6vw,30px)/1.2 var(--serif);color:var(--ivory);overflow-wrap:anywhere;user-select:all}
+
+/* GIVE */
+.give .in{padding-block:88px 92px}
+.ways{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+.way{display:grid;gap:8px;padding:26px 0;border-top:1px solid var(--rule)}
+.way:last-child{border-bottom:1px solid var(--rule)}
+.way h3{font:500 15px/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--ever);margin:0}
+.way p{color:var(--muted);max-width:56ch}
+.way .url{font-weight:400;color:var(--ink);overflow-wrap:anywhere}
+.way .row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:10px}
+.qr{display:none;width:120px;border:1px solid var(--rule);padding:8px;background:#F5F0E6}
+
+/* PART */
+.part .in{padding-block:84px 88px;display:grid;gap:38px}
+.part .print{aspect-ratio:4/3;max-width:560px}
+.part .print img{object-position:50% 35%}
+.when{display:grid;gap:22px;margin-top:34px}
+.when .eyebrow{margin-bottom:6px}
+.when b{display:block;font:400 28px/1.1 var(--serif);color:var(--ivory)}
+.when .eve{font:italic 400 40px/1 var(--serif);color:var(--gold-lt)}
+.when span{display:block;font-size:15px;color:var(--on-ever-muted);margin-top:6px}
+.part .sign{color:var(--on-ever)}
+.part .sign b{color:var(--gold-lt)}
+
+/* ASK */
+.ask .in{padding-block:88px 72px}
+.contact{margin-top:32px;display:grid;gap:0;max-width:580px}
+.cline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.cline:last-child{border-bottom:1px solid var(--rule)}
+.cline .eyebrow{margin-bottom:6px}
+.cline .val{font:400 clamp(20px,5.4vw,26px)/1.15 var(--serif);color:var(--ever);user-select:all;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.copy{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--ever);font:500 12px/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.copy:hover{background:var(--stock);border-color:var(--gold)}
+.dark .copy{color:var(--gold-lt);border-color:var(--rule-lt)}
+.dark .copy:hover{background:var(--ever-deep);border-color:var(--gold-lt)}
+.mark{margin-top:64px;text-align:center}
+.mark b{display:block;font:300 26px/1 var(--caps);letter-spacing:.42em;text-transform:uppercase;color:var(--ever);padding-left:.42em}
+.mark span{display:block;font:400 12px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+
+/* sticky give bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,43,35,.96);border-top:1px solid var(--rule-lt);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s ease}
+.bar.on{transform:none}
+.bar p{font:italic 400 19px/1.1 var(--serif);color:var(--ivory)}
+.bar p span{display:block;font:400 11px/1.4 var(--caps);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--on-ever-muted);margin-top:3px}
+.bar .btn{min-height:44px;padding:0 18px;font-size:12px}
+.foot{height:76px}
+
+@media (min-width:760px){
+  .letter .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+  .whole{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .large .inner{padding:64px 56px 56px}
+  .way.main{grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-items:center}
+  .way.main>*:not(.qr){grid-column:1}
+  .qr{display:block;grid-column:2;grid-row:1 / span 3}
+  .part .in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+  .bar{display:none}
+  .foot{height:0}
+}
+</style>
+<!-- Metricool web analytics -->
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"137c1c1027cfbe0b8606e7c1bfe8e140"})});</script>
+</head>
+<body>
+<header class="hero dark frame" id="top">
+  <div class="in">
+    <p class="eyebrow">Christmas Offering · 2026</p>
+    <div class="arch"><img src="img/cover-boxes.jpg" alt="SOJO kids sitting beside stacks of Christmas shoebox gifts"></div>
+    <div class="orn c"><i></i></div>
+    <h1 class="title">Make<span>Room</span></h1>
+    <p class="sig">SOJO Church</p>
+    <p class="dates">Nov 29 to Christmas Eve</p>
+    <div class="ctas">
+      <a class="btn" href="https://sojo.churchcenter.com/giving/to/make-room" target="_blank" rel="noopener">Give to Make Room</a>
+      <a class="btn line" href="#rooms">See the four rooms</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="verse" aria-label="Luke 2:7">
+  <div class="in narrow">
+    <p class="eyebrow">Luke 2:7</p>
+    <blockquote>Then she gave birth to her firstborn son, and she wrapped him tightly in cloth and laid him in a manger, <b>because there was no guest room available for them.</b></blockquote>
+  </div>
+</section>
+
+<section class="letter" aria-labelledby="letter-h">
+  <div class="in grid">
+    <div class="print"><img src="img/letter-santa.jpg" alt="PC leaning in to greet people in the rows on a Sunday at Gibson Mill"></div>
+    <div>
+      <p class="salute" id="letter-h">SOJO,</p>
+      <p class="txt">The first Christmas almost didn't have a place to happen. Mary and Joseph knocked, and the answer was no. No room. So the Son of God was laid in a feeding trough, because nobody made space for Him.</p>
+      <p class="txt">Every one of us has a door. Every Christmas, Jesus is still knocking. So are people: a student who has never had a place of their own at church, a neighbor one invitation away from coming home, a church planter starting from nothing.</p>
+      <div class="orn"><i></i></div>
+      <p class="pull">Who is still waiting on someone to <em>make room?</em></p>
+      <div class="story">
+        <p class="eyebrow">Why I give</p>
+        <p>I didn't grow up in church, and nobody taught me to give. I started when I became a pastor, at a time when money was tighter than it had ever been. I have watched God provide for my family in ways I couldn't have imagined. I'm not asking you to do anything I haven't seen Him be faithful in.</p>
+      </div>
+      <p class="txt" style="margin-top:22px">Look at what God has already done in our first season at Gibson Mill. This Christmas, I believe He's asking us to open the door a little wider.</p>
+      <p class="sign"><b>PC</b>Corey Alley, Lead Pastor</p>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms" aria-labelledby="rooms-h">
+  <div class="in narrow">
+    <p class="eyebrow">Where it goes</p>
+    <h2 class="h" id="rooms-h">Four <em>rooms</em></h2>
+    <p class="lede">Each one is something our regular budget couldn't reach before.</p>
+    <div class="goal"><span>Our goal</span><b>$79,500</b></div>
+    <ol class="room-list">
+      <li>
+        <div class="rh"><i>i.</i><h3>Room to gather</h3><span class="lead"></span><em>$23,500</em></div>
+        <p>Small projects for the building that our budget couldn't reach before.</p>
+        <ul class="items">
+          <li><span>Six new worship microphones</span><span class="lead"></span><b>$6,000</b></li>
+          <li><span>100 new Sunday chairs, $65 each</span><span class="lead"></span><b>$6,500</b></li>
+          <li><span>Event chairs</span><span class="lead"></span><b>$2,500</b></li>
+          <li><span>Tables and storage racks</span><span class="lead"></span><b>$2,500</b></li>
+          <li><span>Furniture to outfit four staff offices</span><span class="lead"></span><b>$6,000</b></li>
+        </ul>
+      </li>
+      <li>
+        <div class="rh"><i>ii.</i><h3>Room for students</h3><span class="lead"></span><em>$33,000</em></div>
+        <p>A space our students can call their own, open Sundays and Wednesdays: $15,000 to build it out and its first year of rent, with plans to grow it into a teen center.</p>
+      </li>
+      <li>
+        <div class="rh"><i>iii.</i><h3>Room to grow</h3><span class="lead"></span><em>$15,000</em></div>
+        <p>Raising the spiritual temperature of our hearts: a Marriage Weekend to kick off Grace Marriage, a Warrior Weekend to awaken the dragon slayer in our men, quarterly Worship Collective nights, and Lead Like Jesus weekends with Mac Lake and Marty Solomon.</p>
+      </li>
+      <li>
+        <div class="rh"><i>iv.</i><h3>Room for the world</h3><span class="lead"></span><em>10%</em></div>
+        <p>A tenth of every gift goes to church plants and local missions here in Cabarrus County.</p>
+      </li>
+    </ol>
+    <div class="ladder">
+      <p><b>$65</b>adds a new chair to the sanctuary.</p>
+      <p><b>$1,500</b>covers a month in the student space.</p>
+    </div>
+  </div>
+</section>
+
+<section class="large" id="larger-gifts" aria-labelledby="large-h">
+  <div class="in">
+    <div class="inner dark frame">
+      <p class="eyebrow">For larger gifts</p>
+      <h2 class="h" id="large-h">Fund a <em>whole room</em></h2>
+      <p class="lede">If God has put a bigger number on your heart, here is what it can do on its own.</p>
+      <ul class="whole">
+        <li><b>$23,500</b><span>Every Room to gather project: the mics, the chairs, the tables and racks, and four staff offices.</span></li>
+        <li><b>$15,000</b><span>Builds out the student space, ready for Sundays and Wednesdays.</span></li>
+        <li><b>$18,000</b><span>A full year of rent for the student space.</span></li>
+        <li><b>$15,000</b><span>All of Room to grow: Marriage Weekend, Warrior Weekend, Worship Collective and Lead Like Jesus.</span></li>
+      </ul>
+      <div class="facts">
+        <div><p class="eyebrow">More than cash</p><p>SOJO takes stock, crypto and donor-advised fund gifts. Appreciated assets often go further than cash. Talk to your tax advisor, then talk to us and we'll make it simple.</p></div>
+        <div><p class="eyebrow">Before December 31</p><p>Gifts made by December 31 count on your 2026 giving statement. SOJO Church is a registered nonprofit, and gifts are tax-deductible.</p></div>
+        <div><p class="eyebrow">See where it goes</p><p>Want the detailed breakdown behind a room? Ask, and we'll show you.</p></div>
+      </div>
+      <div class="reach">
+        <div><p class="eyebrow">Talk with PC directly</p><p class="addr" id="pc-mail">corey@sojourner.church</p></div>
+        <button class="copy" type="button" id="copy-pc" data-copy="corey@sojourner.church">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="give" id="give" aria-labelledby="give-h">
+  <div class="in narrow">
+    <p class="eyebrow">Three ways to give</p>
+    <h2 class="h" id="give-h">Make room <em>with us</em></h2>
+    <ul class="ways">
+      <li class="way main">
+        <h3>Online, anytime</h3>
+        <p>Give in the Church Center app or online at <span class="url">sojo.churchcenter.com/giving/to/make-room</span>. The Make Room fund is already picked for you.</p>
+        <div class="row"><a class="btn ever" href="https://sojo.churchcenter.com/giving/to/make-room" target="_blank" rel="noopener">Give to Make Room</a></div>
+        <img class="qr" src="img/qr-make-room.svg" alt="QR code that opens the Make Room fund on Church Center">
+      </li>
+      <li class="way">
+        <h3>Any Sunday</h3>
+        <p>Drop your gift in the offering at 9 or 11am with "Make Room" written on the envelope.</p>
+      </li>
+      <li class="way">
+        <h3>Christmas Eve</h3>
+        <p>Bring it with you Thursday, December 24 at 6pm. We'll give it to Jesus together.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="part dark" aria-labelledby="part-h">
+  <div class="in">
+    <div class="print"><img src="img/ask-baptism-1115.jpg" alt="A woman smiling in the baptism tank as the church gathers around her"></div>
+    <div>
+      <p class="eyebrow">Your part</p>
+      <h2 class="h" id="part-h">Pray first. <em>Then make room.</em></h2>
+      <div class="orn"><i></i></div>
+      <p class="txt">Ask God what your home can give this Christmas. Not out of guilt. Out of thanks for the One who made room for us.</p>
+      <p class="txt">Every home can do something. Every gift has a name behind it.</p>
+      <div class="when">
+        <div><p class="eyebrow">Begins</p><b>Sunday, November 29</b></div>
+        <div><p class="eyebrow">We give it together</p><b class="eve">Christmas Eve</b><span>Thursday, December 24 · 6pm · The Kettle Room</span></div>
+      </div>
+      <p class="sign" style="margin-top:34px">Love you, SOJO.<b style="margin:8px 0 0">PC</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="ask-h">
+  <div class="in narrow">
+    <p class="eyebrow">Want to know more?</p>
+    <h2 class="h" id="ask-h">Ask us <em>anything</em></h2>
+    <p class="lede">About a gift, a room, or what's behind all of it. Mention Make Room and we'll make sure PC hears from you.</p>
+    <div class="contact">
+      <div class="cline"><div><p class="eyebrow">Email PC</p><p class="val" id="pc-mail-2">corey@sojourner.church</p></div><button class="copy" type="button" id="copy-pc-2" data-copy="corey@sojourner.church">Copy</button></div>
+      <div class="cline"><div><p class="eyebrow">Text · a real person replies</p><p class="val" id="txt">980-440-2850</p></div><button class="copy" type="button" id="copy-txt" data-copy="980-440-2850">Copy</button></div>
+      <div class="cline"><div><p class="eyebrow">Call the church</p><p class="val" id="call">704-918-4144</p></div><button class="copy" type="button" id="copy-call" data-copy="704-918-4144">Copy</button></div>
+    </div>
+    <div class="mark"><a href="/" style="text-decoration:none"><b>SOJO Church</b></a><span>The Kettle Room at Gibson Mill<br>325 McGill Ave NW, Suite 148 · Concord, NC</span></div>
+  </div>
+  <div class="foot"></div>
+</section>
+</main>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <p>Make Room<span>Christmas Eve · Dec 24</span></p>
+  <a class="btn" href="https://sojo.churchcenter.com/giving/to/make-room" target="_blank" rel="noopener" tabindex="-1">Give now</a>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-copy');
+      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); };
+      var pick = function(){
+        var el = b.parentElement.querySelector('.val, .addr');
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = 'Selected';
+      };
+      try { navigator.clipboard.writeText(v).then(done, pick); } catch(e){ pick(); }
+    });
+  });
+  var bar = document.getElementById('bar'), hero = document.getElementById('top'), give = document.getElementById('give');
+  if ('IntersectionObserver' in window) {
+    var heroOut = false, giveIn = false;
+    var set = function(){ bar.classList.toggle('on', heroOut && !giveIn); };
+    new IntersectionObserver(function(e){ heroOut = !e[0].isIntersecting; set(); }).observe(hero);
+    new IntersectionObserver(function(e){ giveIn = e[0].isIntersecting; set(); }).observe(give);
+  }
+})();
+</script>
+
+</body>
+</html>
