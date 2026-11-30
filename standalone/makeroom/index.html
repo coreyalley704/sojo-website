@@ -229,38 +229,97 @@ p{margin:0}
   .bar{display:none}
   .foot{height:0}
 }
+
+/* PHOTO PANELS: full-bleed SOJO photos with the words laid over them.
+   night = evergreen gradient rising from the bottom, ivory type; cream = the photo dissolves into ivory stock, evergreen type. */
+.panel{position:relative;overflow:hidden;isolation:isolate;min-height:min(94svh,860px);display:flex;flex-direction:column;justify-content:flex-end}
+.panel .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85)}
+.panel::after{content:"";position:absolute;inset:0;z-index:-1}
+.panel .in{width:100%;padding-block:120px 64px}
+.night{background:var(--ever-deep);color:var(--ivory)}
+.night::after{background:linear-gradient(180deg,rgba(20,43,35,.25) 0%,rgba(20,43,35,.05) 28%,rgba(20,43,35,.55) 55%,rgba(20,43,35,.93) 80%,#142B23 100%)}
+.night .eyebrow,.night .num{color:var(--gold-lt)}
+.night .h em{color:var(--gold-lt)}
+.night .txt,.night .lede{color:var(--on-ever)}
+.cream{background:var(--ivory);color:var(--ink)}
+.cream::after{background:linear-gradient(180deg,rgba(246,243,236,0) 0%,rgba(246,243,236,0) 30%,rgba(246,243,236,.72) 58%,rgba(246,243,236,.97) 76%,#F6F3EC 100%)}
+.cream .num{color:var(--gold)}
+.cream .txt{color:var(--ink)}
+.num{font:italic 400 30px/1 var(--serif);margin:0 0 6px}
+.amt{font:400 clamp(30px,8vw,44px)/1 var(--serif);margin:14px 0 16px;font-variant-numeric:lining-nums}
+.night .amt{color:var(--gold-lt)}
+.cream .amt{color:var(--ever)}
+.panel .txt{font-size:18px;max-width:46ch}
+/* hero */
+.hero{text-align:center;min-height:min(100svh,940px)}
+.hero .bg{object-position:50% 30%}
+.hero::after{background:linear-gradient(180deg,rgba(20,43,35,.78) 0%,rgba(20,43,35,.45) 30%,rgba(20,43,35,.55) 55%,rgba(20,43,35,.92) 82%,#142B23 100%)}
+.hero .in{display:flex;flex-direction:column;align-items:center;padding-block:56px 60px}
+.hero .sky{margin:16px 0 -24px}
+.hero .title{margin-top:0}
+.hero .dates{margin-top:6px;font:400 13px/1.5 var(--caps);letter-spacing:.26em;text-transform:uppercase;color:var(--on-ever-muted)}
+/* letter */
+.letter{min-height:min(84svh,760px)}
+.letter .bg{object-position:45% 25%}
+.letter .in{padding-bottom:10px}
+.letter-rest{background:var(--ivory)}
+.letter-rest .in{padding-block:6px 84px}
+/* room details */
+.detail{background:var(--ivory)}
+.detail .in{padding-block:4px 72px}
+.night + .detail .in{padding-top:40px}
+.items.plain li{display:block;padding-left:22px;position:relative}
+.items.plain li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
+.items{margin-left:0}
+.student{margin:0 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.duo img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
+.toc{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.toc a{display:flex;align-items:baseline;gap:10px;text-decoration:none;font:500 clamp(21px,5.6vw,27px)/1.15 var(--serif);color:var(--ever)}
+.toc i{font:italic 400 20px/1 var(--serif);color:var(--gold);flex:0 0 34px}
+.toc .lead{flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px);min-width:14px}
+.toc em{font-style:normal;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.toc a:hover{color:var(--gold)}
+/* together */
+.together .in{padding-block:84px 88px}
+.mosaic{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mosaic img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);aspect-ratio:1/1}
+.mosaic .m1{grid-column:1 / -1;aspect-ratio:16/9}
+.together .ladder{margin-top:36px;padding-top:22px;border-top:1px solid var(--rule);display:grid;gap:10px}
+/* part */
+.part .bg{object-position:50% 30%}
+.part.panel .in{display:block;padding-block:120px 64px}
+@media (min-width:760px){.part.panel .in{display:block}}
+@media (min-width:760px){
+  .mosaic{grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
+  .mosaic .m1{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto}
+  .mosaic .m4{grid-column:2 / span 2}
+  .mosaic .m4{aspect-ratio:2/1}
+  .duo{gap:16px}
+}
 </style>
 <!-- Metricool web analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"137c1c1027cfbe0b8606e7c1bfe8e140"})});</script>
 </head>
 <body>
-<header class="hero dark frame" id="top">
+<header class="hero panel night" id="top">
+  <img class="bg" src="img/fs-worship-wide.webp" alt="SOJO worshipping together on a Sunday at Gibson Mill">
   <div class="in">
     <p class="eyebrow">Christmas Offering · 2026</p>
     <div class="sky" aria-hidden="true">
       <svg class="star" viewBox="0 0 100 164" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="halo" cx="50" cy="62" r="46" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#F3E3BC" stop-opacity=".55"/>
-            <stop offset=".45" stop-color="#D6BE8C" stop-opacity=".16"/>
-            <stop offset="1" stop-color="#D6BE8C" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="ray" x1="0" y1="0" x2="0" y2="164" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#E9D7AC"/>
-            <stop offset=".38" stop-color="#F6EBCB"/>
-            <stop offset="1" stop-color="#D6BE8C" stop-opacity=".25"/>
-          </linearGradient>
+          <radialGradient id="halo" cx="50" cy="62" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3E3BC" stop-opacity=".6"/><stop offset=".45" stop-color="#D6BE8C" stop-opacity=".18"/><stop offset="1" stop-color="#D6BE8C" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="0" y2="164" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9D7AC"/><stop offset=".38" stop-color="#FFF4D8"/><stop offset="1" stop-color="#D6BE8C" stop-opacity=".1"/></linearGradient>
         </defs>
         <circle cx="50" cy="62" r="46" fill="url(#halo)"/>
         <polygon fill="url(#ray)" points="50.0,2.0 51.6,58.1 60.6,51.4 53.9,60.4 84.0,62.0 53.9,63.6 60.6,72.6 51.6,65.9 50.0,162.0 48.4,65.9 39.4,72.6 46.1,63.6 16.0,62.0 46.1,60.4 39.4,51.4 48.4,58.1"/>
         <circle cx="50" cy="62" r="2.6" fill="#FFF8E6"/>
       </svg>
     </div>
-    <div class="arch"><img src="img/cover-boxes.jpg" alt="SOJO kids sitting beside stacks of Christmas shoebox gifts"></div>
-    <p class="beneath">"It led them until it came and stopped above the place where the child was."<span>Matthew 2:9</span></p>
     <h1 class="title">Make<span>Room</span></h1>
-    <p class="sig">SOJO Church</p>
-    <p class="dates">Nov 29 to Christmas Eve</p>
+    <p class="beneath">"It led them until it came and stopped above the place where the child was."<span>Matthew 2:9</span></p>
+    <p class="dates">Nov 29 to Christmas Eve · SOJO Church</p>
     <div class="ctas">
       <a class="btn" href="https://sojo.churchcenter.com/giving/to/make-room" target="_blank" rel="noopener">Give to Make Room</a>
       <a class="btn line" href="#rooms">See the four rooms</a>
@@ -276,12 +335,15 @@ p{margin:0}
   </div>
 </section>
 
-<section class="letter" aria-labelledby="letter-h">
-  <div class="in grid">
-    <div class="print"><img src="img/letter-santa.jpg" alt="PC leaning in to greet people in the rows on a Sunday at Gibson Mill"></div>
-    <div>
+<section class="letter panel cream" aria-labelledby="letter-h">
+  <img class="bg" src="img/letter-santa.jpg" alt="PC leaning in to greet people in the rows on a Sunday at Gibson Mill">
+  <div class="in narrow">
       <p class="salute" id="letter-h">SOJO,</p>
       <p class="txt">The first Christmas almost didn't have a place to happen. Mary and Joseph knocked, and the answer was no. No room. So the Son of God was laid in a feeding trough, because nobody made space for Him.</p>
+  </div>
+</section>
+<section class="letter-rest" aria-label="PC's letter, continued">
+  <div class="in narrow">
       <p class="txt">Every one of us has a door. Every Christmas, Jesus is still knocking. So are people: a student who has never had a place of their own at church, a neighbor one invitation away from coming home, a church planter starting from nothing.</p>
       <div class="orn"><i></i></div>
       <p class="pull">Who is still waiting on someone to <em>make room?</em></p>
@@ -291,7 +353,6 @@ p{margin:0}
       </div>
       <p class="txt" style="margin-top:22px">Look at what God has already done in our first season at Gibson Mill. This Christmas, I believe He's asking us to open the door a little wider.</p>
       <p class="sign"><b>PC</b>Corey Alley, Lead Pastor</p>
-    </div>
   </div>
 </section>
 
@@ -301,41 +362,98 @@ p{margin:0}
     <h2 class="h" id="rooms-h">Four <em>rooms</em></h2>
     <p class="lede">Each one is something our regular budget couldn't reach before.</p>
     <div class="goal"><span>Our goal</span><b>$79,000</b></div>
-    <ol class="room-list">
-      <li>
-        <div class="rh"><i>i.</i><h3>Room to gather</h3><span class="lead"></span><em>$23,000</em></div>
-        <p>Small projects for the building that our budget couldn't reach before.</p>
-        <ul class="items">
-          <li><span>Six new worship microphones</span><span class="lead"></span><b>$6,000</b></li>
-          <li><span>100 new Sunday chairs, $65 each</span><span class="lead"></span><b>$6,500</b></li>
-          <li><span>Event chairs</span><span class="lead"></span><b>$2,500</b></li>
-          <li><span>Tables and storage racks</span><span class="lead"></span><b>$2,500</b></li>
-          <li><span>Furniture to outfit four staff offices</span><span class="lead"></span><b>$5,500</b></li>
-        </ul>
-      </li>
-      <li>
-        <div class="rh"><i>ii.</i><h3>Room for students</h3><span class="lead"></span><em>$33,000</em></div>
-        <p>A space our students can call their own, open Sundays and Wednesdays: $15,000 to build it out and its first year of rent, with plans to grow it into a teen center.</p>
-        <figure class="student">
-          <div class="plan-wrap"><svg class="plan" viewBox="-3 -5 67 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-t plan-d"><title id="plan-t">Student center floor plan</title><desc id="plan-d">A 60 by 40 foot room drawn to scale. On the left, a 24 by 40 foot court set with 56 chairs facing a screen. In the middle, a game zone with three arcade cabinets, a pool table and two Skee-Ball lanes, then a 4 foot walkway. On the right, a hangout with a lounge, a video game wall, four cafe tables and an L-shaped homework desk by the windows. Double doors on the right wall. Below the game zone, a 15 by 15 foot alcove holds the snack bar with a back door.</desc><rect class="zc" x="0.00" y="0.00" width="24.00" height="40.00"/><rect class="zg" x="24.00" y="0.00" width="16.00" height="40.00"/><rect class="zw" x="40.00" y="0.00" width="4.00" height="40.00"/><rect class="zh" x="44.00" y="0.00" width="16.00" height="40.00"/><rect class="zh" x="30.00" y="40.00" width="15.00" height="15.00"/><rect class="cl" x="0" y="14" width="19" height="12"/><path class="cl" stroke-dasharray=".5 .4" d="M19,14 A6,6 0 0,0 19,26"/><line class="scr" x1="1.2" y1="12" x2="1.2" y2="28"/><rect class="o" x="6.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><line class="net" x1="24" y1="0" x2="24" y2="37"/><line class="net" x1="24.7" y1="34.5" x2="24.7" y2="40"/><rect class="o" x="25.80" y="0.05" width="2.40" height="2.70"/><rect class="o" x="30.80" y="0.05" width="2.40" height="2.70"/><rect class="o" x="35.80" y="0.05" width="2.40" height="2.70"/><rect class="felt" x="30.15" y="14.85" width="3.70" height="7.30" rx="0.25"/><rect class="o" x="25.00" y="31.00" width="2.00" height="9.00"/><rect class="o" x="28.00" y="31.00" width="2.00" height="9.00"/><rect class="rug" x="44.60" y="0.60" width="7.80" height="10.80" rx="0.3"/><rect class="o" x="45.60" y="0.90" width="6.20" height="2.60" rx="0.4"/><rect class="o" x="44.90" y="4.00" width="2.60" height="6.60" rx="0.4"/><rect class="o" x="48.60" y="5.60" width="3.00" height="2.20" rx="0.2"/><circle class="o" cx="49.2" cy="9.7" r=".95"/><circle class="o" cx="51.4" cy="9.7" r=".95"/><rect class="tv" x="59.40" y="0.50" width="0.60" height="3.40"/><rect class="tv" x="59.40" y="4.20" width="0.60" height="3.40"/><rect class="tv" x="59.40" y="7.90" width="0.60" height="3.40"/><rect class="o" x="53.00" y="0.60" width="2.60" height="5.10" rx="0.4"/><rect class="o" x="53.00" y="6.10" width="2.60" height="5.10" rx="0.4"/><circle class="o" cx="47" cy="24.5" r="1.25"/><rect class="o" x="44.55" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="48.35" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="22.05" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="25.85" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="52.2" cy="24.5" r="1.25"/><rect class="o" x="49.75" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="53.55" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="22.05" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="25.85" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="47" cy="30" r="1.25"/><rect class="o" x="44.55" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="48.35" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="27.55" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="31.35" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="52.2" cy="30" r="1.25"/><rect class="o" x="49.75" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="53.55" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="27.55" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="31.35" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="57.50" y="21.50" width="2.50" height="18.50"/><rect class="o" x="44.50" y="37.50" width="13.00" height="2.50"/><rect class="o" x="55.80" y="22.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="24.80" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="27.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="29.80" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="32.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="45.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="47.80" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="50.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="52.80" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="55.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="34.50" y="52.50" width="10.30" height="2.40"/><rect class="o" x="34.00" y="45.00" width="10.80" height="2.00"/><circle class="o" cx="35.5" cy="43.5" r=".6"/><circle class="o" cx="37.5" cy="43.5" r=".6"/><circle class="o" cx="39.5" cy="43.5" r=".6"/><circle class="o" cx="41.5" cy="43.5" r=".6"/><circle class="o" cx="43.5" cy="43.5" r=".6"/><line class="gap" x1="60" y1="13.5" x2="60" y2="19.5"/><path class="door" d="M60,13.5 L57,13.5 M57,13.5 A3,3 0 0,0 60,16.5 M60,19.5 L57,19.5 M57,19.5 A3,3 0 0,1 60,16.5"/><line class="win" x1="60.35" y1="24" x2="60.35" y2="39"/><line class="gap" x1="30.6" y1="55" x2="33.6" y2="55"/><path class="door" d="M30.6,55 L30.6,58 M30.6,58 A3,3 0 0,0 33.6,55"/><path class="wall" d="M0,0 H60 V40 H45 V55 H30 V40 H0 Z"/><text class="lm" x="12" y="3.6" text-anchor="middle">Court</text><text class="ls" x="12" y="38.4" text-anchor="middle">56 seats · folds out for hoops</text><text class="lm" x="32" y="8.6" text-anchor="middle">Games</text><text class="ls" x="32" y="26.8" text-anchor="middle">Pool</text><text class="ls" x="27.5" y="30" text-anchor="middle">Skee-Ball</text><text class="ls" x="52" y="12.9" text-anchor="middle">Lounge + video games</text><text class="lm" x="52" y="21" text-anchor="middle">Cafe</text><text class="lm" x="51" y="34.4" text-anchor="middle">Homework</text><text class="lm" x="37.5" y="50.4" text-anchor="middle">Snack bar</text><text class="lv" x="42" y="20" text-anchor="middle" transform="rotate(-90 42 20)">walkway</text><text class="lx" x="62.2" y="16.5" text-anchor="middle" transform="rotate(90 62.2 16.5)">doors</text><text class="lx" x="62.2" y="31.5" text-anchor="middle" transform="rotate(90 62.2 31.5)">windows</text><text class="lx" x="29" y="58.6" text-anchor="end">back door</text><g class="dim"><line x1="0" y1="-2.4" x2="60" y2="-2.4"/><line x1="0" y1="-3" x2="0" y2="-1.8"/><line x1="60" y1="-3" x2="60" y2="-1.8"/></g><text class="ld" x="30" y="-3.2" text-anchor="middle">60 ft</text><text class="ld" x="-1.2" y="20" text-anchor="middle" transform="rotate(-90 -1.2 20)">40 ft</text><text class="ld" x="37.5" y="57.6" text-anchor="middle">15 × 15 ft</text></svg>
-</div>
-          <figcaption>The student center as planned: 2,400 sq ft with a 15.6 ft ceiling. The court seats 56 for Sundays and Wednesdays and opens up for game night.</figcaption>
-        </figure>
-        <ul class="items cost">
-          <li><span>Build it out: court hoop and net, pool table, Skee-Ball, arcade, 56 chairs, snack bar, lounge and homework desk</span><span class="lead"></span><b>$15,000</b></li>
-          <li><span>First year of rent, $1,500 a month</span><span class="lead"></span><b>$18,000</b></li>
-          <li class="tot"><span>Room for students</span><span class="lead"></span><b>$33,000</b></li>
-        </ul>
-      </li>
-      <li>
-        <div class="rh"><i>iii.</i><h3>Room to grow</h3><span class="lead"></span><em>$15,000</em></div>
-        <p>Raising the spiritual temperature of our hearts: a Marriage Weekend to kick off Grace Marriage, a Warrior Weekend to awaken the dragon slayer in our men, quarterly Worship Collective nights, and Lead Like Jesus weekends with Mac Lake and Marty Solomon.</p>
-      </li>
-      <li>
-        <div class="rh"><i>iv.</i><h3>Room for the world</h3><span class="lead"></span><em>10%</em></div>
-        <p>A tenth of every gift goes to church plants and local missions here in Cabarrus County.</p>
-      </li>
+    <ol class="toc">
+      <li><a href="#r1"><i>i.</i>Room to gather<span class="lead"></span><em>$23,000</em></a></li>
+      <li><a href="#r2"><i>ii.</i>Room for students<span class="lead"></span><em>$33,000</em></a></li>
+      <li><a href="#r3"><i>iii.</i>Room to grow<span class="lead"></span><em>$15,000</em></a></li>
+      <li><a href="#r4"><i>iv.</i>Room for the world<span class="lead"></span><em>10%</em></a></li>
     </ol>
+  </div>
+</section>
+
+<section class="room panel night" id="r1" aria-labelledby="r1-h">
+  <img class="bg" src="img/fs-worship-columns.webp" alt="A full room worshipping among the mill columns on a Sunday">
+  <div class="in narrow">
+    <p class="num">i.</p>
+    <h2 class="h" id="r1-h">Room to <em>gather</em></h2>
+    <p class="amt">$23,000</p>
+    <p class="txt">Small projects for the building that our budget couldn't reach before.</p>
+  </div>
+</section>
+<section class="detail"><div class="in narrow">
+  <ul class="items">
+    <li><span>Six new worship microphones</span><span class="lead"></span><b>$6,000</b></li>
+    <li><span>100 new Sunday chairs, $65 each</span><span class="lead"></span><b>$6,500</b></li>
+    <li><span>Event chairs</span><span class="lead"></span><b>$2,500</b></li>
+    <li><span>Tables and storage racks</span><span class="lead"></span><b>$2,500</b></li>
+    <li><span>Furniture to outfit four staff offices</span><span class="lead"></span><b>$5,500</b></li>
+  </ul>
+</div></section>
+
+<section class="room panel cream" id="r2" aria-labelledby="r2-h">
+  <img class="bg" src="img/g2-yth-mural.webp" alt="SOJO students together in front of the church's mission wall">
+  <div class="in narrow">
+    <p class="num">ii.</p>
+    <h2 class="h" id="r2-h">Room for <em>students</em></h2>
+    <p class="amt">$33,000</p>
+    <p class="txt">A space our students can call their own, open Sundays and Wednesdays, with plans to grow it into a teen center.</p>
+  </div>
+</section>
+<section class="detail"><div class="in narrow">
+  <figure class="student">
+    <div class="plan-wrap"><svg class="plan" viewBox="-3 -5 67 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plan-t plan-d"><title id="plan-t">Student center floor plan</title><desc id="plan-d">A 60 by 40 foot room drawn to scale. On the left, a 24 by 40 foot court set with 56 chairs facing a screen. In the middle, a game zone with three arcade cabinets, a pool table and two Skee-Ball lanes, then a 4 foot walkway. On the right, a hangout with a lounge, a video game wall, four cafe tables and an L-shaped homework desk by the windows. Double doors on the right wall. Below the game zone, a 15 by 15 foot alcove holds the snack bar with a back door.</desc><rect class="zc" x="0.00" y="0.00" width="24.00" height="40.00"/><rect class="zg" x="24.00" y="0.00" width="16.00" height="40.00"/><rect class="zw" x="40.00" y="0.00" width="4.00" height="40.00"/><rect class="zh" x="44.00" y="0.00" width="16.00" height="40.00"/><rect class="zh" x="30.00" y="40.00" width="15.00" height="15.00"/><rect class="cl" x="0" y="14" width="19" height="12"/><path class="cl" stroke-dasharray=".5 .4" d="M19,14 A6,6 0 0,0 19,26"/><line class="scr" x1="1.2" y1="12" x2="1.2" y2="28"/><rect class="o" x="6.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="6.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="9.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="12.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="5.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="7.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="9.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="11.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="12.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="14.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="16.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="22.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="23.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="25.60" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="27.35" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="29.10" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="30.85" width="1.60" height="1.55" rx="0.2"/><rect class="o" x="15.50" y="32.60" width="1.60" height="1.55" rx="0.2"/><line class="net" x1="24" y1="0" x2="24" y2="37"/><line class="net" x1="24.7" y1="34.5" x2="24.7" y2="40"/><rect class="o" x="25.80" y="0.05" width="2.40" height="2.70"/><rect class="o" x="30.80" y="0.05" width="2.40" height="2.70"/><rect class="o" x="35.80" y="0.05" width="2.40" height="2.70"/><rect class="felt" x="30.15" y="14.85" width="3.70" height="7.30" rx="0.25"/><rect class="o" x="25.00" y="31.00" width="2.00" height="9.00"/><rect class="o" x="28.00" y="31.00" width="2.00" height="9.00"/><rect class="rug" x="44.60" y="0.60" width="7.80" height="10.80" rx="0.3"/><rect class="o" x="45.60" y="0.90" width="6.20" height="2.60" rx="0.4"/><rect class="o" x="44.90" y="4.00" width="2.60" height="6.60" rx="0.4"/><rect class="o" x="48.60" y="5.60" width="3.00" height="2.20" rx="0.2"/><circle class="o" cx="49.2" cy="9.7" r=".95"/><circle class="o" cx="51.4" cy="9.7" r=".95"/><rect class="tv" x="59.40" y="0.50" width="0.60" height="3.40"/><rect class="tv" x="59.40" y="4.20" width="0.60" height="3.40"/><rect class="tv" x="59.40" y="7.90" width="0.60" height="3.40"/><rect class="o" x="53.00" y="0.60" width="2.60" height="5.10" rx="0.4"/><rect class="o" x="53.00" y="6.10" width="2.60" height="5.10" rx="0.4"/><circle class="o" cx="47" cy="24.5" r="1.25"/><rect class="o" x="44.55" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="48.35" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="22.05" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="25.85" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="52.2" cy="24.5" r="1.25"/><rect class="o" x="49.75" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="53.55" y="23.95" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="22.05" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="25.85" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="47" cy="30" r="1.25"/><rect class="o" x="44.55" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="48.35" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="27.55" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="46.45" y="31.35" width="1.10" height="1.10" rx="0.2"/><circle class="o" cx="52.2" cy="30" r="1.25"/><rect class="o" x="49.75" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="53.55" y="29.45" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="27.55" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="51.65" y="31.35" width="1.10" height="1.10" rx="0.2"/><rect class="o" x="57.50" y="21.50" width="2.50" height="18.50"/><rect class="o" x="44.50" y="37.50" width="13.00" height="2.50"/><rect class="o" x="55.80" y="22.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="24.80" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="27.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="29.80" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="55.80" y="32.30" width="1.30" height="1.40" rx="0.2"/><rect class="o" x="45.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="47.80" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="50.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="52.80" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="55.30" y="35.90" width="1.40" height="1.30" rx="0.2"/><rect class="o" x="34.50" y="52.50" width="10.30" height="2.40"/><rect class="o" x="34.00" y="45.00" width="10.80" height="2.00"/><circle class="o" cx="35.5" cy="43.5" r=".6"/><circle class="o" cx="37.5" cy="43.5" r=".6"/><circle class="o" cx="39.5" cy="43.5" r=".6"/><circle class="o" cx="41.5" cy="43.5" r=".6"/><circle class="o" cx="43.5" cy="43.5" r=".6"/><line class="gap" x1="60" y1="13.5" x2="60" y2="19.5"/><path class="door" d="M60,13.5 L57,13.5 M57,13.5 A3,3 0 0,0 60,16.5 M60,19.5 L57,19.5 M57,19.5 A3,3 0 0,1 60,16.5"/><line class="win" x1="60.35" y1="24" x2="60.35" y2="39"/><line class="gap" x1="30.6" y1="55" x2="33.6" y2="55"/><path class="door" d="M30.6,55 L30.6,58 M30.6,58 A3,3 0 0,0 33.6,55"/><path class="wall" d="M0,0 H60 V40 H45 V55 H30 V40 H0 Z"/><text class="lm" x="12" y="3.6" text-anchor="middle">Court</text><text class="ls" x="12" y="38.4" text-anchor="middle">56 seats · folds out for hoops</text><text class="lm" x="32" y="8.6" text-anchor="middle">Games</text><text class="ls" x="32" y="26.8" text-anchor="middle">Pool</text><text class="ls" x="27.5" y="30" text-anchor="middle">Skee-Ball</text><text class="ls" x="52" y="12.9" text-anchor="middle">Lounge + video games</text><text class="lm" x="52" y="21" text-anchor="middle">Cafe</text><text class="lm" x="51" y="34.4" text-anchor="middle">Homework</text><text class="lm" x="37.5" y="50.4" text-anchor="middle">Snack bar</text><text class="lv" x="42" y="20" text-anchor="middle" transform="rotate(-90 42 20)">walkway</text><text class="lx" x="62.2" y="16.5" text-anchor="middle" transform="rotate(90 62.2 16.5)">doors</text><text class="lx" x="62.2" y="31.5" text-anchor="middle" transform="rotate(90 62.2 31.5)">windows</text><text class="lx" x="29" y="58.6" text-anchor="end">back door</text><g class="dim"><line x1="0" y1="-2.4" x2="60" y2="-2.4"/><line x1="0" y1="-3" x2="0" y2="-1.8"/><line x1="60" y1="-3" x2="60" y2="-1.8"/></g><text class="ld" x="30" y="-3.2" text-anchor="middle">60 ft</text><text class="ld" x="-1.2" y="20" text-anchor="middle" transform="rotate(-90 -1.2 20)">40 ft</text><text class="ld" x="37.5" y="57.6" text-anchor="middle">15 × 15 ft</text></svg>
+</div>
+    <figcaption>The student center as planned: 2,400 sq ft with a 15.6 ft ceiling. The court seats 56 for Sundays and Wednesdays and opens up for game night.</figcaption>
+  </figure>
+  <ul class="items cost">
+    <li><span>Build it out: court hoop and net, pool table, Skee-Ball, arcade, 56 chairs, snack bar, lounge and homework desk</span><span class="lead"></span><b>$15,000</b></li>
+    <li><span>First year of rent, $1,500 a month</span><span class="lead"></span><b>$18,000</b></li>
+    <li class="tot"><span>Room for students</span><span class="lead"></span><b>$33,000</b></li>
+  </ul>
+  <div class="duo">
+    <img src="img/y-sing.webp" alt="Two SOJO students singing on stage">
+    <img src="img/fs-teens.webp" alt="Two SOJO teens listening during a Sunday service">
+  </div>
+</div></section>
+
+<section class="room panel night" id="r3" aria-labelledby="r3-h">
+  <img class="bg" src="img/fs-hands-stage.webp" alt="Hands lifted toward the stage in worship">
+  <div class="in narrow">
+    <p class="num">iii.</p>
+    <h2 class="h" id="r3-h">Room to <em>grow</em></h2>
+    <p class="amt">$15,000</p>
+    <p class="txt">Raising the spiritual temperature of our hearts.</p>
+  </div>
+</section>
+<section class="detail"><div class="in narrow">
+  <ul class="items plain">
+    <li>A Marriage Weekend to kick off Grace Marriage</li>
+    <li>A Warrior Weekend to awaken the dragon slayer in our men</li>
+    <li>Worship Collective, a night of worship every quarter</li>
+    <li>Lead Like Jesus weekends with Mac Lake and Marty Solomon</li>
+  </ul>
+</div></section>
+
+<section class="room panel cream" id="r4" aria-labelledby="r4-h">
+  <img class="bg" src="img/m-lifeline-group.webp" alt="A large SOJO group serving together at a local mission partner">
+  <div class="in narrow">
+    <p class="num">iv.</p>
+    <h2 class="h" id="r4-h">Room for the <em>world</em></h2>
+    <p class="amt">10%</p>
+    <p class="txt">A tenth of every gift goes to church plants and local missions here in Cabarrus County.</p>
+  </div>
+</section>
+
+<section class="together" aria-labelledby="tog-h">
+  <div class="in">
+    <p class="eyebrow">People growing together</p>
+    <h2 class="h" id="tog-h">This is who <em>makes room</em></h2>
+    <div class="mosaic">
+      <img class="m1" src="img/fs-table-gather.webp" alt="People gathered around a table after the service">
+      <img class="m2" src="img/g2-dinner.webp" alt="A SOJO group sharing dinner together">
+      <img class="m3" src="img/g2-table.webp" alt="Friends from SOJO laughing around a table">
+      <img class="m4" src="img/fs-generations.webp" alt="Kids and grandparents standing together in worship">
+    </div>
     <div class="ladder">
       <p><b>$65</b>adds a new chair to the sanctuary.</p>
       <p><b>$1,500</b>covers a month in the student space.</p>
@@ -391,21 +509,17 @@ p{margin:0}
   </div>
 </section>
 
-<section class="part dark" aria-labelledby="part-h">
-  <div class="in">
-    <div class="print"><img src="img/ask-baptism-1115.jpg" alt="A woman smiling in the baptism tank as the church gathers around her"></div>
-    <div>
+<section class="part panel night" aria-labelledby="part-h">
+  <img class="bg" src="img/ask-baptism-1115.jpg" alt="A woman smiling in the baptism tank as the church gathers around her">
+  <div class="in narrow">
       <p class="eyebrow">Your part</p>
       <h2 class="h" id="part-h">Pray first. <em>Then make room.</em></h2>
-      <div class="orn"><i></i></div>
-      <p class="txt">Ask God what your home can give this Christmas. Not out of guilt. Out of thanks for the One who made room for us.</p>
-      <p class="txt">Every home can do something. Every gift has a name behind it.</p>
+      <p class="txt" style="margin-top:20px">Ask God what your home can give this Christmas. Not out of guilt. Out of thanks for the One who made room for us. Every home can do something, and every gift has a name behind it.</p>
       <div class="when">
         <div><p class="eyebrow">Begins</p><b>Sunday, November 29</b></div>
         <div><svg class="eve-star" viewBox="0 0 100 164" aria-hidden="true"><polygon fill="#E9D7AC" points="50.0,2.0 51.6,58.1 60.6,51.4 53.9,60.4 84.0,62.0 53.9,63.6 60.6,72.6 51.6,65.9 50.0,162.0 48.4,65.9 39.4,72.6 46.1,63.6 16.0,62.0 46.1,60.4 39.4,51.4 48.4,58.1"/></svg><p class="eyebrow">We give it together</p><b class="eve">Christmas Eve</b><span>Thursday, December 24 · 6pm · The Kettle Room</span></div>
       </div>
-      <p class="sign" style="margin-top:34px">Love you, SOJO.<b style="margin:8px 0 0">PC</b></p>
-    </div>
+      <p class="sign" style="margin-top:30px">Love you, SOJO.<b style="margin:8px 0 0">PC</b></p>
   </div>
 </section>
 
