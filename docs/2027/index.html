@@ -81,6 +81,27 @@ td b{font-weight:800}
 .asks{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
 .asks li{border-top:2px solid var(--sage);padding-top:12px;color:var(--mute);font-size:15.5px}
 .asks b{display:block;color:var(--cream);font-size:22px;font-weight:900;letter-spacing:-.03em;text-transform:lowercase}
+.res{background:#17140f}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:8px}
+.rcard{background:var(--night);padding:26px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--gold)}
+.rcard.soon{border-top-color:rgba(245,240,230,.25)}
+.rcard h3{margin:0;font-size:28px;font-weight:900;letter-spacing:-.04em;text-transform:lowercase;line-height:1}
+.rcard p{margin:0;color:var(--mute);font-size:15.5px}
+.rcard .btns{margin-top:auto;padding-top:8px}
+.rcard .btn{min-height:46px;font-size:15.5px;padding:0 18px}
+.pill{align-self:flex-start;font:700 12px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;background:var(--gold);color:var(--ink)}
+.soon .pill{background:transparent;color:var(--mute);border:1px solid rgba(245,240,230,.3)}
+.toplinks{display:flex;gap:16px;align-items:center}
+.toplinks a{font:700 13px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.locks{margin-top:44px;background:var(--night);padding:26px;border-top:3px solid var(--gold)}
+.lockhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end;margin-bottom:18px}
+.lockhead h3{margin:6px 0 6px;font-size:32px;font-weight:900;letter-spacing:-.04em;text-transform:lowercase;line-height:1}
+.lockhead p{margin:0;color:var(--mute);font-size:15.5px;max-width:620px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.lk{scroll-snap-align:start}
+.lk img{display:block;width:150px;height:auto;aspect-ratio:1179/2556;background:#222}
+.lk b{display:block;font-size:14px;margin:8px 0 4px;font-weight:800}
+.lk a{display:inline-block;font:700 12px "Space Mono",monospace;text-transform:uppercase;margin-right:10px;border-bottom:1.5px solid var(--gold);text-decoration:none}
 footer{padding:56px 0 70px;border-top:1px solid rgba(245,240,230,.15)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:end}
 .sign{font-size:20px}
@@ -88,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 @media(max-width:600px){section{padding:62px 0}td{font-size:15px}}
 </style></head><body>
 <header class="hero"><div class="wrap">
-<div class="top wrap"><span class="mono">sojo church / 2027</span><span class="brand">SOJO CHURCH</span></div>
+<div class="top wrap"><span class="mono">sojo church / 2027</span><span class="toplinks"><a href="#resources">Resources</a><span class="brand">SOJO CHURCH</span></span></div>
 <span class="sticker">First Word / Sunday, Jan 3</span>
 <h1>let god speak <span class="gold">first.</span></h1>
 <p class="lede">On January 3 we start a whole year in the Gospel of Matthew with First Word, a prayer service. We’ll thank God for 2026, lay down what He never asked us to carry, and each of us will commit to one word from Matthew for our life.</p>
@@ -161,6 +182,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 <li><b>live it.</b>Make one priest move every week, where you live, work and play.</li>
 </ol>
 <p class="marker" style="margin-top:34px">every believer. every day.</p>
+</div></section>
+
+<section class="res" id="resources"><div class="wrap">
+<span class="sticker">Resources / 2027</span>
+<h2>everything for the year, <span class="gold">in one place.</span></h2>
+<p class="lede" style="color:var(--mute);margin-top:0">As we walk through Matthew together, every guide and download lands right here. Check back as the year goes on.</p>
+<div class="resgrid">
+<article class="rcard"><span class="pill">Ready now</span><h3>the first word booklet</h3><p>Seven days, Dec 27 to Jan 2, to read through Matthew, pray, and narrow down your one word for 2027. Bring it with you on January 3.</p><div class="btns"><a class="btn" href="first-word-booklet.pdf">Download</a><a class="btn alt" href="first-word-booklet-print.pdf">Print and fold</a></div></article>
+<article class="rcard"><span class="pill">Dec 27</span><h3>priests at the kitchen table</h3><p>Notes from our Sabbath Sunday devotional, with questions to talk through around your own table.</p><div class="btns"><a class="btn" href="priests-at-the-kitchen-table.pdf">Download</a></div></article>
+<article class="rcard"><span class="pill">Prayer guide</span><h3>release and receive</h3><p>A one-page guide to pray through: thank God, release the year past, and receive His word for the year ahead.</p><div class="btns"><a class="btn" href="release-and-receive-prayer-guide.pdf">Download</a></div></article>
+<article class="rcard"><span class="pill">For families</span><h3>first word family edition</h3><p>The seven days, made for walking through with your kids, with a card they can cut out and keep.</p><div class="btns"><a class="btn" href="first-word-family-edition.pdf">Download</a></div></article>
+<article class="rcard"><span class="pill">Keep your word</span><h3>my word card</h3><p>Write down the verse God gives you and keep it where you'll see it. Print it as a 4x6 photo, or two to a page at home.</p><div class="btns"><a class="btn" href="my-word-card-4x6.pdf">4x6 photo print</a><a class="btn alt" href="my-word-card-print-at-home.pdf">Print at home</a></div></article>
+<article class="rcard soon"><span class="pill">Coming soon</span><h3>matthew reading plan</h3><p>A plan to read the whole Gospel of Matthew alongside us in 2027.</p></article>
+<article class="rcard soon"><span class="pill">Coming soon</span><h3>share your story</h3><p>When God speaks to you this year, we want to hear about it. A simple way to tell us is on its way.</p></article>
+</div>
+<div class="locks" id="lock-screens">
+<div class="lockhead"><div><span class="pill">For your phone</span><h3>first word lock screens</h3><p>Keep the creed or Matthew 6:10 in front of you all year. Tap a style, then press and hold the picture to save it to your photos. Or make your own with your verse on it.</p></div><a class="btn" href="lock-screens/">Make your own</a></div>
+<div class="strip"><div class="lk"><a href="lock-screens/creed-praying.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-praying.jpg" alt="Lock screen: Praying together, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Praying together</b><a href="lock-screens/creed-praying.jpg">Creed</a><a href="lock-screens/matthew-6-10-praying.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-hands-up.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-hands-up.jpg" alt="Lock screen: Hands up, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Hands up</b><a href="lock-screens/creed-hands-up.jpg">Creed</a><a href="lock-screens/matthew-6-10-hands-up.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-beanie.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-beanie.jpg" alt="Lock screen: Bowed, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Bowed</b><a href="lock-screens/creed-beanie.jpg">Creed</a><a href="lock-screens/matthew-6-10-beanie.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-pew.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-pew.jpg" alt="Lock screen: In the seats, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>In the seats</b><a href="lock-screens/creed-pew.jpg">Creed</a><a href="lock-screens/matthew-6-10-pew.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-mom.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-mom.jpg" alt="Lock screen: Mom and son, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Mom and son</b><a href="lock-screens/creed-mom.jpg">Creed</a><a href="lock-screens/matthew-6-10-mom.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-dad.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-dad.jpg" alt="Lock screen: Dad, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Dad</b><a href="lock-screens/creed-dad.jpg">Creed</a><a href="lock-screens/matthew-6-10-dad.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-family.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-family.jpg" alt="Lock screen: Family, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Family</b><a href="lock-screens/creed-family.jpg">Creed</a><a href="lock-screens/matthew-6-10-family.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-worship.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-worship.jpg" alt="Lock screen: Worship, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Worship</b><a href="lock-screens/creed-worship.jpg">Creed</a><a href="lock-screens/matthew-6-10-worship.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-candle.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-candle.jpg" alt="Lock screen: Candle, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Candle</b><a href="lock-screens/creed-candle.jpg">Creed</a><a href="lock-screens/matthew-6-10-candle.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-prayer.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-prayer.jpg" alt="Lock screen: Quiet prayer, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Quiet prayer</b><a href="lock-screens/creed-prayer.jpg">Creed</a><a href="lock-screens/matthew-6-10-prayer.jpg">Matt 6:10</a></div><div class="lk"><a href="lock-screens/creed-laughing.jpg" style="border:0;margin:0"><img src="lock-screens/thumbs/creed-laughing.jpg" alt="Lock screen: Laughing, with the SOJO creed line" loading="lazy" width="150" height="325"></a><b>Laughing</b><a href="lock-screens/creed-laughing.jpg">Creed</a><a href="lock-screens/matthew-6-10-laughing.jpg">Matt 6:10</a></div></div>
+</div>
 </div></section>
 
 <footer><div class="wrap"><div><p class="sign">Love you, SOJO. Let’s walk through Matthew together.<br>PC</p><p class="mono" style="color:var(--mute)">sojo church / gibson mill / concord, nc</p></div>
