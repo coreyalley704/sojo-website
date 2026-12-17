@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SOJO Church//First Word 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20270314T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:first-word-2027-11am@sojo.church
+DTSTAMP:20261217T180000Z
+DTSTART;TZID=America/New_York:20270103T110000
+DTEND;TZID=America/New_York:20270103T123000
+SUMMARY:First Word at SOJO Church (11:00)
+LOCATION:The Kettle Room at Gibson Mill\, 325 McGill Ave NW\, Suite 148\, 
+ Concord\, NC 28027
+DESCRIPTION:First Word: a prayer service to start 2027 in the Gospel of Ma
+ tthew. We'll thank God for 2026\, lay down what He never asked us to carr
+ y\, and each commit to one word from Matthew.\n\nBring your First Word bo
+ oklet\, your verses and your Bible.\n\nhttps://sojo.church/2027/
+URL:https://sojo.church/2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:First Word is tomorrow. Bring your booklet\, your verses and y
+ our Bible.
+TRIGGER:-PT16H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:First Word starts in one hour.
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

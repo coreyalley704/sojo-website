@@ -109,6 +109,26 @@ td b{font-weight:800}
 .pl b{display:block;font-size:15px;font-weight:800;margin:8px 0 2px;line-height:1.2}
 .pl span{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
 .pl .dl{display:inline-block;margin-top:6px;font:700 12px "Space Mono",monospace;text-transform:uppercase;border-bottom:1.5px solid var(--gold);color:var(--cream)}
+.cal{position:relative}
+.cal summary{list-style:none;cursor:pointer}
+.cal summary::-webkit-details-marker{display:none}
+.calmenu{position:absolute;z-index:5;top:calc(100% + 8px);left:0;background:var(--cream);color:var(--ink);padding:14px 16px;min-width:270px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.calmenu p{margin:0 0 4px;font-weight:800}
+.calmenu p+p{margin-top:12px}
+.calmenu a{font:700 13px "Space Mono",monospace;text-transform:uppercase;margin-right:14px;border-bottom:1.5px solid #9a7a3e;text-decoration:none}
+.calnote{display:block;font-size:12.5px;color:#6b6458;margin-top:12px;line-height:1.35}
+.devo{background:#17140f;padding:64px 0}
+.devo .grid2{align-items:center}
+.vid{position:relative;display:block}
+.vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.vid .pill{position:absolute;left:14px;top:14px}
+.invite{margin-top:28px;background:var(--night);padding:26px;border-top:3px solid var(--gold)}
+.invgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.invimgs{display:flex;gap:16px;flex-wrap:wrap}
+.invimgs a{text-decoration:none;font:700 12px "Space Mono",monospace;text-transform:uppercase}
+.invimgs img{display:block;height:240px;width:auto;margin-bottom:8px}
+.invtext{background:#17140f;padding:16px 18px;font-size:16px;line-height:1.5;margin:0 0 12px;border-left:3px solid var(--sage)}
+@media(max-width:860px){.invgrid{grid-template-columns:minmax(0,1fr)}.invimgs img{height:200px}}
 footer{padding:56px 0 70px;border-top:1px solid rgba(245,240,230,.15)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:end}
 .sign{font-size:20px}
@@ -121,9 +141,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 <h1>let god speak <span class="gold">first.</span></h1>
 <p class="lede">On January 3 we start a whole year in the Gospel of Matthew with First Word, a prayer service. We’ll thank God for 2026, lay down what He never asked us to carry, and each of us will commit to one word from Matthew for our life.</p>
 <div class="facts"><div><span class="mono">when</span><b>Sunday, January 3</b></div><div><span class="mono">times</span><b>9:00 &amp; 11:00</b></div><div><span class="mono">where</span><b>Gibson Mill, Concord</b></div></div>
-<div class="btns"><a class="btn" href="first-word-booklet.pdf">Download the First Word booklet</a><a class="btn alt" href="first-word-booklet-print.pdf">Printable version</a></div>
+<div class="btns"><a class="btn" href="first-word-booklet.pdf">Download the First Word booklet</a>
+<details class="cal"><summary class="btn alt">Add to calendar</summary><div class="calmenu"><p>9:00 service</p><a href="first-word/first-word-9am.ics">Apple / Outlook</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=First%20Word%20at%20SOJO%20Church%20%289%3A00%29&amp;dates=20270103T140000Z/20270103T153000Z&amp;ctz=America/New_York&amp;location=The%20Kettle%20Room%20at%20Gibson%20Mill%2C%20325%20McGill%20Ave%20NW%2C%20Suite%20148%2C%20Concord%2C%20NC%2028027&amp;details=First%20Word%3A%20a%20prayer%20service%20to%20start%202027%20in%20the%20Gospel%20of%20Matthew.%20We%27ll%20thank%20God%20for%202026%2C%20lay%20down%20what%20He%20never%20asked%20us%20to%20carry%2C%20and%20each%20commit%20to%20one%20word%20from%20Matthew.%0A%0ABring%20your%20First%20Word%20booklet%2C%20your%20verses%20and%20your%20Bible.%0A%0Ahttps%3A//sojo.church/2027/" target="_blank" rel="noopener">Google</a><p>11:00 service</p><a href="first-word/first-word-11am.ics">Apple / Outlook</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=First%20Word%20at%20SOJO%20Church%20%2811%3A00%29&amp;dates=20270103T160000Z/20270103T173000Z&amp;ctz=America/New_York&amp;location=The%20Kettle%20Room%20at%20Gibson%20Mill%2C%20325%20McGill%20Ave%20NW%2C%20Suite%20148%2C%20Concord%2C%20NC%2028027&amp;details=First%20Word%3A%20a%20prayer%20service%20to%20start%202027%20in%20the%20Gospel%20of%20Matthew.%20We%27ll%20thank%20God%20for%202026%2C%20lay%20down%20what%20He%20never%20asked%20us%20to%20carry%2C%20and%20each%20commit%20to%20one%20word%20from%20Matthew.%0A%0ABring%20your%20First%20Word%20booklet%2C%20your%20verses%20and%20your%20Bible.%0A%0Ahttps%3A//sojo.church/2027/" target="_blank" rel="noopener">Google</a><span class="calnote">Includes a reminder Saturday night and an hour before.</span></div></details>
+<a class="btn alt" id="invbtn" href="#invite">Invite a friend</a>
+<a class="btn alt" href="#resources">See all downloads</a></div>
 <span class="marker">bring your booklet, your verses and your bible.</span>
 </div></header>
+
+<section class="devo" id="devotional"><div class="wrap grid2">
+<div><span class="pill">Sabbath Sunday / Dec 27</span><h2 style="margin-top:14px">priests at the kitchen <span class="gold">table.</span></h2><p class="lede" style="color:var(--mute);margin-top:0">Before First Word, PC opens up what it means that every one of us is a priest, made to impact eternity at kitchen tables, desks and ballfields, not just on Sundays. Watch it with your family or your group, then talk through the questions.</p><div class="btns"><a class="btn alt" href="priests-at-the-kitchen-table.pdf">Download the notes</a></div></div>
+<span class="vid"><img src="first-word/devotional-cover.jpg" alt="Priests at the kitchen table, devotional video cover" loading="lazy" width="1280" height="720"><span class="pill" style="background:var(--cream)">Video coming soon</span></span>
+</div></section>
 
 <section class="week"><div class="wrap grid2">
 <div><span class="mono">dec 27 to jan 2</span><h2 style="margin-top:10px">seven days to your <span class="gold">word.</span></h2>
@@ -203,6 +231,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 <article class="rcard"><span class="pill">Keep your word</span><h3>my word card</h3><p>Write down the verse God gives you and keep it where you'll see it. Print it as a 4x6 photo, or two to a page at home.</p><div class="btns"><a class="btn" href="my-word-card-4x6.pdf">4x6 photo print</a><a class="btn alt" href="my-word-card-print-at-home.pdf">Print at home</a></div></article>
 <article class="rcard soon"><span class="pill">Coming soon</span><h3>share your story</h3><p>When God speaks to you this year, we want to hear about it. A simple way to tell us is on its way.</p></article>
 </div>
+<div class="invite" id="invite">
+<div class="lockhead"><div><span class="pill">Bring someone</span><h3>invite a friend to first word</h3><p>Somebody you love needs a fresh start too. Send them the invite, or post it to your story.</p></div></div>
+<div class="invgrid">
+<div><p class="invtext" id="invtext">Hey! My church is starting the new year with a prayer service called First Word on Sunday, Jan 3. It&#x27;s at 9:00 or 11:00 at Gibson Mill in Concord. I&#x27;d love for you to come with me. sojo.church/2027</p><div class="btns"><button class="btn" type="button" id="copyinv" style="border:0;cursor:pointer;font-family:inherit">Copy the invite</button><span class="mono" id="copied" style="color:var(--gold)" aria-live="polite"></span></div></div>
+<div class="invimgs"><a href="first-word/invite-story.jpg"><img src="first-word/invite-story-thumb.jpg" alt="First Word invite graphic for stories" loading="lazy">Story graphic</a><a href="first-word/invite-post.jpg"><img src="first-word/invite-post-thumb.jpg" alt="First Word invite graphic for feed posts" loading="lazy">Feed post graphic</a></div>
+</div></div>
 <div class="plans" id="reading-plans">
 <div class="lockhead"><div><span class="pill">Read along</span><h3>2027 matthew reading plans</h3><p>One booklet for each series, so you can read ahead of every Sunday. Each weekday has an Old Testament reading, a New Testament reading, a Psalm and a Proverb, and Saturday is your Sabbath.</p></div></div>
 <div class="plangrid"><div class="pl"><a href="reading-plans/reading-plan-1-the-king-arrives.pdf"><img src="reading-plans/thumbs/reading-plan-1-the-king-arrives.jpg" alt="Reading plan cover: The King Arrives" loading="lazy" width="220" height="340"><b>The King Arrives</b><span>Matthew 3–4</span><span>Jan 4 – Feb 7</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-2-the-kingdom-way.pdf"><img src="reading-plans/thumbs/reading-plan-2-the-kingdom-way.jpg" alt="Reading plan cover: The Kingdom Way" loading="lazy" width="220" height="340"><b>The Kingdom Way</b><span>Matthew 5–7</span><span>Feb 8 – Apr 4</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-3-sent.pdf"><img src="reading-plans/thumbs/reading-plan-3-sent.jpg" alt="Reading plan cover: Sent" loading="lazy" width="220" height="340"><b>Sent</b><span>Matthew 8–10</span><span>Apr 5 – May 30</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-4-seeds.pdf"><img src="reading-plans/thumbs/reading-plan-4-seeds.jpg" alt="Reading plan cover: Seeds" loading="lazy" width="220" height="340"><b>Seeds</b><span>Matthew 11–14</span><span>May 31 – Jul 11</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-5-who-do-you-say-i-am.pdf"><img src="reading-plans/thumbs/reading-plan-5-who-do-you-say-i-am.jpg" alt="Reading plan cover: Who Do You Say I Am?" loading="lazy" width="220" height="340"><b>Who Do You Say I Am?</b><span>Matthew 15–17</span><span>Jul 12 – Aug 8</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-6-together.pdf"><img src="reading-plans/thumbs/reading-plan-6-together.jpg" alt="Reading plan cover: Together" loading="lazy" width="220" height="340"><b>Together</b><span>Matthew 18</span><span>Aug 9 – Aug 29</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-7-two-kingdoms.pdf"><img src="reading-plans/thumbs/reading-plan-7-two-kingdoms.jpg" alt="Reading plan cover: Two Kingdoms" loading="lazy" width="220" height="340"><b>Two Kingdoms</b><span>Matthew 19–25</span><span>Aug 30 – Nov 7</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-8-with-you-always.pdf"><img src="reading-plans/thumbs/reading-plan-8-with-you-always.jpg" alt="Reading plan cover: With You Always" loading="lazy" width="220" height="340"><b>With You Always</b><span>Matthew 26–28</span><span>Nov 8 – Nov 21</span><span class="dl">Download</span></a></div><div class="pl"><a href="reading-plans/reading-plan-9-immanuel.pdf"><img src="reading-plans/thumbs/reading-plan-9-immanuel.jpg" alt="Reading plan cover: Immanuel" loading="lazy" width="220" height="340"><b>Immanuel</b><span>Matthew 1–2</span><span>Nov 22 – Dec 24</span><span class="dl">Download</span></a></div></div>
@@ -215,4 +249,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 
 <footer><div class="wrap"><div><p class="sign">Love you, SOJO. Let’s walk through Matthew together.<br>PC</p><p class="mono" style="color:var(--mute)">sojo church / gibson mill / concord, nc</p></div>
 <a class="btn" href="first-word-booklet.pdf">Get the First Word booklet</a></div></footer>
+<script>
+(function(){var t=document.getElementById('invtext').textContent,c=document.getElementById('copyinv'),m=document.getElementById('copied');
+c.addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='Copied. Paste it in a text.'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('invtext'));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Copy it from here.'})});
+var b=document.getElementById('invbtn');if(navigator.share){b.addEventListener('click',function(e){e.preventDefault();navigator.share({title:'First Word at SOJO Church',text:t.replace(' sojo.church/2027',''),url:'https://sojo.church/2027/'}).catch(function(){})})}
+document.addEventListener('click',function(e){var d=document.querySelector('details.cal');if(d&&d.open&&!d.contains(e.target))d.open=false});})();
+</script>
 </body></html>
