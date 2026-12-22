@@ -278,7 +278,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
     <span class="st-many" id="m_n_meals">how many? <input type="number" min="1" max="999" name="n_meals" aria-label="How many meals"></span>
     <label class="st-chip"><input type="checkbox" name="did" value="I’m discipling someone" data-n="n_discipling"><span>I’m discipling someone</span></label>
     <span class="st-many" id="m_n_discipling">how many people? <input type="number" min="1" max="99" name="n_discipling" aria-label="How many people are you discipling right now"></span>
-    <label class="st-chip"><input type="checkbox" name="did" value="Someone said yes to Jesus" id="stYes"><span>Someone said yes to Jesus</span></label>
+    <label class="st-chip"><input type="checkbox" name="did" value="I shared a message" data-n="n_shared"><span>I shared a message</span></label> <span class="st-many" id="m_n_shared">how many people? <input type="number" min="1" max="999" name="n_shared" aria-label="How many people did you share a message with"></span>
+            <label class="st-chip"><input type="checkbox" name="did" value="Someone said yes to Jesus" id="stYes"><span>Someone said yes to Jesus</span></label>
   </div>
   <div class="st-radio" id="stFollow" hidden>
     <span class="q">Would you like a pastor to reach out about next steps, like baptism?</span>
@@ -329,6 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
   <div class="st-ctr"><span>acts of service</span><b>0</b></div>
   <div class="st-ctr"><span>meals with intention</span><b>0</b></div>
   <div class="st-ctr"><span>people discipling someone</span><b>0</b></div>
+          <div class="st-ctr"><span>messages shared</span><b>0</b></div>
   <span class="marker">updated the first sunday of every month.</span>
 </div>
 </div>
@@ -345,6 +347,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
       if(!cb.checked){m.querySelector('input').value='';}
     });
   });
+  // ?did=prayed|gospel|invited|served|meals|discipling|shared checks that box (used by the Watch page's "I did it")
+  var pd=new URLSearchParams(location.search).get('did');
+  if(pd){var pc=f.querySelector('input[data-n="n_'+pd+'"]');if(pc&&!pc.checked){pc.checked=true;pc.dispatchEvent(new Event('change'));}}
   var yes=document.getElementById('stYes'), fol=document.getElementById('stFollow');
   yes.addEventListener('change',function(){fol.hidden=!yes.checked;});
   f.addEventListener('submit',function(e){
@@ -359,7 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
       err.textContent='Tell us the story or tap what happened.'; err.style.display='block'; return;
     }
     var p=new URLSearchParams();
-    ['first_name','last_name','email','story','share','followup','n_prayed','n_gospel','n_invited','n_served','n_meals','n_discipling','website'].forEach(function(k){p.append(k,(d.get(k)||'').toString().trim());});
+    ['first_name','last_name','email','story','share','followup','n_prayed','n_gospel','n_invited','n_served','n_meals','n_discipling','n_shared','website'].forEach(function(k){p.append(k,(d.get(k)||'').toString().trim());});
     p.append('did',did.join(', '));
     p.append('yes_jesus',did.indexOf('Someone said yes to Jesus')>-1?'Yes':'');
     p.append('habits',habits.join(', '));
