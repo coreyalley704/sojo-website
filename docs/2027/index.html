@@ -126,6 +126,7 @@ td b{font-weight:800}
 .vid{position:relative;display:block}
 .vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .vid .pill{position:absolute;left:14px;top:14px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
 .invite{margin-top:28px;background:var(--night);padding:26px;border-top:3px solid var(--gold)}
 .invgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
 .invimgs{display:flex;gap:16px;flex-wrap:wrap}
@@ -162,8 +163,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 </div></header>
 
 <section class="devo" id="devotional"><div class="wrap grid2">
-<div><span class="pill">Sabbath Sunday / Dec 27</span><h2 style="margin-top:14px">priests at the kitchen <span class="gold">table.</span></h2><p class="lede" style="color:var(--mute);margin-top:0">Before First Word, PC opens up what it means that every one of us is a priest, made to impact eternity at kitchen tables, desks and ballfields, not just on Sundays. Watch it with your family or your group, then talk through the questions.</p><div class="btns"><a class="btn alt" href="priests-at-the-kitchen-table.pdf">Download the notes</a></div></div>
-<span class="vid"><img src="first-word/devotional-cover.jpg" alt="Priests at the kitchen table, devotional video cover" loading="lazy" width="1280" height="720"><span class="pill" style="background:var(--cream)">Video coming soon</span></span>
+<div><span class="pill">Sabbath Sunday / Dec 27</span><h2 style="margin-top:14px">priests at the kitchen <span class="gold">table.</span></h2><p class="lede" style="color:var(--mute);margin-top:0">Before First Word, PC opens up what it means that every one of us is a priest, made to impact eternity at kitchen tables, desks and ballfields, not just on Sundays. Watch it with your family or your group, then talk through the questions.</p><div class="btns"><a class="btn" id="devoyt" href="https://youtu.be/uOLGa7sX50A" hidden>Watch on YouTube</a><a class="btn alt" href="priests-at-the-kitchen-table.pdf">Download the notes</a></div></div>
+<span class="vid" id="devovid"><img src="first-word/devotional-cover.jpg" alt="Priests at the kitchen table, devotional video cover" loading="lazy" width="1280" height="720"><span class="pill" style="background:var(--cream)">Watch here Saturday, Dec 26 at noon</span></span>
 </div></section>
 
 <section class="week"><div class="wrap grid2">
@@ -431,6 +432,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;
 (function(){var t=document.getElementById('invtext').textContent,c=document.getElementById('copyinv'),m=document.getElementById('copied');
 c.addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='Copied. Paste it in a text.'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('invtext'));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Copy it from here.'})});
 var b=document.getElementById('invbtn');if(navigator.share){b.addEventListener('click',function(e){e.preventDefault();navigator.share({title:'First Word at SOJO Church',text:t.replace(' sojo.church/2027',''),url:'https://sojo.church/2027/'}).catch(function(){})})}
+var v=document.getElementById('devovid');if(v&&Date.now()>=Date.parse('2026-12-26T17:00:00Z')){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/uOLGa7sX50A?rel=0" title="One verse to carry into 2027, Sabbath Sunday devotional" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';document.getElementById('devoyt').hidden=false}
 document.addEventListener('click',function(e){var d=document.querySelector('details.cal');if(d&&d.open&&!d.contains(e.target))d.open=false});})();
 </script>
 </body></html>
