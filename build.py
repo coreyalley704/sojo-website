@@ -10,7 +10,9 @@ DIST = os.path.join(SRC, 'docs')  # GitHub Pages serves from /docs on main
 # ---------------------------------------------------------------- constants
 ADDR1 = "325 McGill Ave NW, Suite 148"
 ADDR2 = "Concord, NC 28027"
-WAYF  = "The Kettle Room at Gibson Mill"
+WAYF  = "Thread and Vine Hall at Gibson Mill"
+# Linked version for visible page text only — never in titles, meta tags, alt text or JSON-LD.
+WAYF_LINK = '<a href="https://www.threadandvinehall.com/" target="_blank" rel="noopener" style="color:inherit">Thread and Vine Hall</a> at Gibson Mill'
 
 # Vision and mission — PC, Aug 2026. These supersede "Changing the world one person
 # at a time" everywhere on the site.
@@ -316,7 +318,7 @@ def footer():
       <div>
         <img class="logo" src="assets/img/brand/stack-cream.webp" alt="SOJO Church" width="86" height="104">
         <address class="addr-s">
-          <strong style="color:var(--gold-bright);font-weight:500">{WAYF}</strong><br>
+          <strong style="color:var(--gold-bright);font-weight:500">{WAYF_LINK}</strong><br>
           {ADDR1}<br>{ADDR2}<br>
           <a href="{MAPS}" target="_blank" rel="noopener">Get directions →</a>
         </address>
@@ -445,7 +447,7 @@ LD = f'''<script type="application/ld+json">{{
 "@context":"https://schema.org","@graph":[
 {{"@type":"Church","@id":"https://sojo.church/#church","name":"SOJO Church",
 "alternateName":"SOJO","url":"https://sojo.church/",
-"description":"SOJO Church is a non-denominational church in Concord, NC meeting Sundays at 9 & 11am in The Kettle Room at Gibson Mill. A community with a cause: helping people know life, grow in peace, and go in purpose.",
+"description":"SOJO Church is a non-denominational church in Concord, NC meeting Sundays at 9 & 11am in Thread and Vine Hall at Gibson Mill. A community with a cause: helping people know life, grow in peace, and go in purpose.",
 "slogan":"A community with a cause",
 "telephone":"+1-704-918-4144",
 "foundingDate":"2017",
@@ -466,7 +468,7 @@ BASE_URL = "https://sojo.church/"
 KEYWORDS = {
     'index.html': 'church in Concord NC, SOJO Church, churches near me, Gibson Mill church, non-denominational church Concord, Sunday service Concord NC',
     'plan-a-visit.html': 'visit a church in Concord NC, plan your visit, first time church visit, what to wear to church, church near Gibson Mill',
-    'new-home.html': 'Gibson Mill church, Kettle Room Gibson Mill, church on McGill Ave Concord, SOJO Church new location',
+    'new-home.html': 'Gibson Mill church, Thread and Vine Hall Gibson Mill, church on McGill Ave Concord, SOJO Church new location',
     'mission.html': 'church mission statement, know life grow in peace go in purpose, community with a cause, SOJO Church beliefs',
     'our-story.html': 'SOJO Church history, church plant Concord NC, Corey Alley pastor, church story',
     'next-gen.html': 'kids ministry Concord NC, youth group Concord NC, young adults ministry Concord, children church near me',
@@ -571,7 +573,7 @@ home = f'''
     </div>
     <div class="hero-meta">
       <span>Sundays <b>9 &amp; 11am</b></span>
-      <span>From Sept 6 · <b>{WAYF}</b></span>
+      <span>From Sept 6 · <b>{WAYF_LINK}</b></span>
       <span><b>{ADDR1}</b></span>
     </div>
   </div>
@@ -630,7 +632,7 @@ home = f'''
         <p>Show up on a Sunday. That is the entire first step &mdash; no sign-up, no dressing up,
         no knowing anybody.</p>
         <a class="link" href="plan-a-visit.html">Plan a visit <span class="arw">&rarr;</span></a></div>
-      <div>{img('fs-embrace','Two people embracing in the congregation during worship at the Kettle Room')}
+      <div>{img('fs-embrace','Two people embracing in the congregation during worship at Thread and Vine Hall')}
         <h3>2 · Try 5</h3>
         <p>Five Sundays. Not to size up a stage &mdash; to meet the people. That is the part that
         actually changes anything.</p>
@@ -672,13 +674,13 @@ home = f'''
       we filled it.</p>
     </div>
     <div class="gal">
-      <div class="g-half">{img('fs-worship-columns','The SOJO congregation worshipping among the original mill columns at the Kettle Room')}</div>
+      <div class="g-half">{img('fs-worship-columns','The SOJO congregation worshipping among the original mill columns at Thread and Vine Hall')}</div>
       <div class="g-half">{img('fs-communion-pass','Communion passed down the rows on the first Sunday at Gibson Mill')}</div>
       <div class="g-third">{img('fs-cafe-neon','The neon SOJO sign glowing on the brick wall of the cafe area')}</div>
       <div class="g-third">{img('fs-kids-checkin','A family welcomed at the SOJO Kids check-in on Sunday morning')}</div>
       <div class="g-third">{img('fs-couple-cross','A couple holding hands in worship with the cross in the window light')}</div>
     </div>
-    <p class="figcap" style="margin-top:16px">First Sunday at the Kettle Room &middot; September 6, 2026.</p>
+    <p class="figcap" style="margin-top:16px">First Sunday at Thread and Vine Hall &middot; September 6, 2026.</p>
     <div class="bignums">
       <div class="bignum"><b>400+</b><span>Seats, up from 230</span></div>
       <div class="bignum"><b>2×</b><span>The space we have now</span></div>
@@ -715,7 +717,7 @@ home = f'''
 
 <section class="sec tint">
   <div class="wrap split">
-    <div class="figure">{img('fs-hands-stage','Hands lifted toward the stage in worship at the Kettle Room')}</div>
+    <div class="figure">{img('fs-hands-stage','Hands lifted toward the stage in worship at Thread and Vine Hall')}</div>
     <div>
       <p class="eyebrow">Try five</p>
       <h2 class="display display-sm">Give us five<br>Sundays</h2>
@@ -755,7 +757,7 @@ home = f'''
   <div class="wrap loc">
     <div>
       <p class="eyebrow">Find us Sunday</p>
-      <p class="venue">{WAYF}</p>
+      <p class="venue">{WAYF_LINK}</p>
       <p class="addr">{ADDR1}<br>{ADDR2}
         <span class="sub">Sundays at 9:00 &amp; 11:00am</span></p>
       <div class="btns">{btn('Get directions',MAPS,'btn',True)}
@@ -790,7 +792,7 @@ visit = f'''
       <div>
         <p class="eyebrow">The short version</p>
         <h2 class="display display-sm">Sundays at<br>9 &amp; 11am</h2>
-        <p class="lede">We meet at {WAYF} — {ADDR1}, {ADDR2}.</p>
+        <p class="lede">We meet at {WAYF_LINK} — {ADDR1}, {ADDR2}.</p>
         <p>Enter from McGill Ave. <strong>First-time guests, parents with young kids, and anyone
         with mobility needs: use the A Lot</strong> — it's the first lot as you come in. Everyone
         else, the B and C lots are just past it. Our entrance is beside the City Club entrance,
@@ -866,11 +868,11 @@ PAGES.append(page('plan-a-visit.html', 'Plan Your Visit | SOJO Church, Concord N
 # ============================== NEW HOME =====================================
 newhome = f'''
 <section class="phero grain dark">
-  <div class="phero-img">{eager('fs-worship-wide','Hands raised in worship at the Kettle Room with gold light through the mill windows')}</div>
+  <div class="phero-img">{eager('fs-worship-wide','Hands raised in worship at Thread and Vine Hall with gold light through the mill windows')}</div>
   <div class="wrap">
     <p class="crumb">Our New Home</p>
     <h1 class="display"><span class="script">The next chapter</span><br>Gibson Mill</h1>
-    <p class="lede">We're in. Sundays at 9 &amp; 11am in the Kettle Room.</p>
+    <p class="lede">We're in. Sundays at 9 &amp; 11am in <a href="https://www.threadandvinehall.com/" target="_blank" rel="noopener" style="color:inherit">Thread and Vine Hall</a>.</p>
     {thread('Know &middot; Grow &middot; Go','One room where a stranger meets Life, a family gets formed, and a church gets sent. That is what we are building at the Mill.')}
     <div class="btns">{btn('Get directions',MAPS,'btn',True)}
       {btn('Plan your visit','plan-a-visit.html','btn btn-ghost')}</div>
@@ -915,7 +917,7 @@ newhome = f'''
       passed hand to hand down the rows. This is what the whole build was for.</p>
     </div>
     <div class="gal gal-cap">
-      {gi('g-half','fs-band','The SOJO worship team leading from the new stage at the Kettle Room','The worship team','Leading from the new stage, first service in the room.')}
+      {gi('g-half','fs-band','The SOJO worship team leading from the new stage at Thread and Vine Hall','The worship team','Leading from the new stage, first service in the room.')}
       {gi('g-half','fs-sojo-lift','A man in a SOJO shirt with both arms lifted in worship','Both hands','No caption needed.')}
       {gi('g-third','fs-cafe-lounge','Couches and tables in the SOJO gathering space at Gibson Mill','The gathering space','Couches, tables, and room to actually sit down with somebody.')}
       {gi('g-third','fs-couple-pray','A couple with heads bowed in prayer during the service','Prayer in the rows','First prayers prayed in the new room.')}
@@ -1032,14 +1034,14 @@ newhome = f'''
   <div class="wrap-narrow">
     <p class="script">Mark the date</p>
     <h2 class="display display-sm">September 6<br>9 &amp; 11am</h2>
-    <p class="venue" style="margin-top:22px">{WAYF}</p>
+    <p class="venue" style="margin-top:22px">{WAYF_LINK}</p>
     <p class="lede" style="margin-top:0">{ADDR1} · {ADDR2}</p>
     <div class="btns" style="justify-content:center">{btn("Tell us you're coming",VISIT,'btn',True)}
       {btn('Get directions',MAPS,'btn btn-ghost',True)}</div>
   </div>
 </section>
 '''
-PAGES.append(page('new-home.html', 'The Kettle Room at Gibson Mill | SOJO Church, Concord NC',
+PAGES.append(page('new-home.html', 'Thread and Vine Hall at Gibson Mill | SOJO Church, Concord NC',
     f'SOJO Church moves to {WAYF} on {MOVE}, 2026. Parking, entrance, kids check-in and photos of the new space.', newhome))
 
 # ============================== KIDS =========================================
@@ -1262,7 +1264,7 @@ team_html = ''.join(
 
 about = f'''
 <section class="phero grain dark">
-  <div class="phero-img">{eager('fs-embrace','Two people embracing in the congregation during worship at the Kettle Room')}</div>
+  <div class="phero-img">{eager('fs-embrace','Two people embracing in the congregation during worship at Thread and Vine Hall')}</div>
   <div class="wrap">
     <p class="crumb">About SOJO</p>
     <h1 class="display"><span class="script">A community</span><br>with a <span class="gold">cause</span></h1>
@@ -1290,7 +1292,7 @@ about = f'''
       mission-driven literally &mdash; committed to our <em>here</em>, our <em>near</em>, and our
       <em>far</em>: schools, non-profits, local businesses, first responders, and beyond.</p>
     </div>
-    <div class="figure">{img('fs-worship-standing','A woman standing in worship among the rows at the Kettle Room','portrait')}
+    <div class="figure">{img('fs-worship-standing','A woman standing in worship among the rows at Thread and Vine Hall','portrait')}
       <p class="figcap">Serving Cabarrus County</p></div>
   </div>
 </section>
@@ -2161,7 +2163,7 @@ ya = f'''
       the point. However the week went, you are not eating Sunday night alone.</p>
       {thread('Know &middot; Grow','This is where a lot of twenty-somethings find out the faith they inherited can actually be theirs &mdash; and find the people to build it with.')}
     </div>
-    <div class="figure">{img('fs-couple-cross','A young couple holding hands in worship at the Kettle Room')}</div>
+    <div class="figure">{img('fs-couple-cross','A young couple holding hands in worship at Thread and Vine Hall')}</div>
   </div>
 </section>
 
@@ -2872,7 +2874,7 @@ CHALLENGE = CC + "/registrations/events/3833678"   # TODO(PC): confirm the 90-Da
 
 give = f'''
 <section class="phero grain dark">
-  <div class="phero-img">{eager('fs-worship-wide','Hands raised in worship at the Kettle Room with gold light through the mill windows')}</div>
+  <div class="phero-img">{eager('fs-worship-wide','Hands raised in worship at Thread and Vine Hall with gold light through the mill windows')}</div>
   <div class="wrap">
     <p class="crumb">Giving</p>
     <h1 class="display"><span class="script">Generosity isn&rsquo;t about<br>what God wants from you</span><br>It&rsquo;s what He<br>wants <span class="gold">for</span> you</h1>
@@ -3199,7 +3201,7 @@ WATCH_JS = '''
 
 watch = f'''
 <section class="phero grain dark">
-  <div class="phero-img">{eager('fs-band','The SOJO worship team leading from the new stage at the Kettle Room')}</div>
+  <div class="phero-img">{eager('fs-band','The SOJO worship team leading from the new stage at Thread and Vine Hall')}</div>
   <div class="wrap">
     <p class="crumb">Watch &amp; Listen</p>
     <h1 class="display"><span class="script">Why wait</span><br>for Sunday</h1>
@@ -3600,7 +3602,7 @@ story_page = f'''
         </div>
       </div>
       <div class="ch-body">
-        <p class="lede">{MOVE}, 2026 — first Sunday at {WAYF}.</p>
+        <p class="lede">{MOVE}, 2026 — first Sunday at {WAYF_LINK}.</p>
         <p>Twice the space. Four hundred seats instead of two hundred thirty. Kids and youth rooms
         four times the size. And, by early 2027, a coffee shop with the doors open all week — so
         somebody who'd never walk into a church on Sunday can find us on a Wednesday afternoon.</p>
@@ -3634,7 +3636,7 @@ PAGES.append(page('our-story.html', 'Our Story | SOJO Church, Concord NC',
 # ============================== KNOW: YADA ===================================
 yada_page = f'''
 <section class="phero grain dark">
-  <div class="phero-img">{eager('fs-hands-stage','Hands lifted toward the stage in worship at the Kettle Room')}</div>
+  <div class="phero-img">{eager('fs-hands-stage','Hands lifted toward the stage in worship at Thread and Vine Hall')}</div>
   <div class="wrap">
     <p class="crumb">Know &middot; Part One</p>
     <h1 class="display"><span class="script">To be</span><br>Known all the<br>way <span class="gold">through</span></h1>
@@ -3766,7 +3768,7 @@ plan_page = f'''
       grow &mdash; slowly, deeply, and on purpose.</p>
     </div>
     <div class="figure">
-      {img('fs-generations','Three generations of one family standing together in worship at the Kettle Room')}
+      {img('fs-generations','Three generations of one family standing together in worship at Thread and Vine Hall')}
       <p class="figcap">Rooted &middot; SOJO Church</p>
     </div>
   </div>
@@ -3958,7 +3960,7 @@ baptism_page = f'''
       ("What", "Full immersion &mdash; all the way under, the way Jesus did it in the Jordan. It&rsquo;s a symbol you act out with your whole body: buried with him, raised with him.", None),
       ("Why", "Because Jesus asked (Matthew 28:19), because it declares in public what happened in private, and because you&rsquo;ll never forget it &mdash; and neither will the people watching.", None),
       ("When", "We baptize regularly at Sunday services, and September 6 at Gibson Mill opens a brand-new tank in a brand-new room. Tell us you&rsquo;re ready and we&rsquo;ll get you the very next date.", None),
-      ("Where", "Sunday mornings at The Kettle Room at Gibson Mill — 325 McGill Ave NW, Suite 148, Concord. In front of your church family, which is the whole point.", ("Find the room","new-home.html",False)),
+      ("Where", "Sunday mornings at Thread and Vine Hall at Gibson Mill — 325 McGill Ave NW, Suite 148, Concord. In front of your church family, which is the whole point.", ("Find the room","new-home.html",False)),
       ("How", "Text us with the button below. A pastor sits down with you for a short, easy conversation — your story, what baptism means, any questions. Then Sunday: bring dark clothes and a change; we bring the towel and the party.", None),
     ])}
   </div>
@@ -4171,7 +4173,7 @@ def _llms_christmas():
     return ("\nChristmas 2026\n"
             "- Candlelight Christmas services: Friday, December 11 at 6:30pm; Sunday, December 13 at 9:00am and 11:00am\n"
             "- Christmas Eve candlelight service: Thursday, December 24 at 6:00pm\n"
-            "- All at The Kettle Room at Gibson Mill. Details: " + BASE_URL + "christmas/\n")
+            "- All at Thread and Vine Hall at Gibson Mill. Details: " + BASE_URL + "christmas/\n")
 
 def build_dist():
     old_lastmod, old_html = _old_dist_state()
@@ -4234,14 +4236,14 @@ def build_dist():
     llms = f"""# SOJO Church
 
 > SOJO Church is a non-denominational Christian church in Concord, North Carolina.
-> Sundays at 9:00am & 11:00am in The Kettle Room at Gibson Mill, 325 McGill Ave NW,
+> Sundays at 9:00am & 11:00am in Thread and Vine Hall at Gibson Mill, 325 McGill Ave NW,
 > Suite 148, Concord, NC 28027. Vision: "A community with a cause." Mission: helping
 > people know life, grow in peace, and go in purpose. Lead Pastor: Corey Alley ("PC").
 > Founded 2017. Text: 980-440-2850. Call: 704-918-4144.
 
 Key facts
 - Service times: Sundays 9:00am and 11:00am
-- Location: The Kettle Room at Gibson Mill, 325 McGill Ave NW, Suite 148, Concord, NC 28027 (moved September 6, 2026)
+- Location: Thread and Vine Hall at Gibson Mill, 325 McGill Ave NW, Suite 148, Concord, NC 28027 (moved September 6, 2026)
 - Style: come as you are; casual dress; about 75 minutes; kids ministry at both services
 - Kids: SOJO Kids (birth-5th grade, Sundays) · Youth: SOJO YTH (6th-12th, Wednesdays 6-8pm) · Young adults: SOJO YA (18-30, Sunday nights at 7)
 - Beliefs: historic Christian faith, non-denominational; firm on essentials, open-handed dialogue on secondary matters
