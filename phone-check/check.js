@@ -25,7 +25,7 @@ if(H.m==='show'){var t=await load(H.p||'');
   document.open();document.write(t);document.close();return}
 if(H.m==='sheet'){ // pages side by side at full height, vh frozen at an 844px phone
   document.body.style.cssText='margin:0;background:#f0f';out.remove();var ps=(H.p||'').split(','),w0=+(H.w||390),x=0;var K=[];
-  for(const p of ps){var t=await load(p);
+  for(const p of ps){var t=await load(p);t=t.replace(/<meta (property|name="(twitter|desc|theme))[^>]*>/g,'').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'').replace(/<link rel="canonical"[^>]*>/g,'');
     t=t.replace(/(\d*\.?\d+)(svh|dvh|lvh|vh)\b/g,function(_,n){return (n*8.44).toFixed(1)+'px'});
     if(H.js)t=t.replace(/<\/body>(?![\s\S]*<\/body>)/i,function(){return '<script>setTimeout(function(){'+H.js+'},700)<\/script></body>'});
     var f=document.createElement('iframe');f.scrolling='no';f.style.cssText='border:0;position:absolute;top:0;left:'+x+'px;width:'+w0+'px;height:844px;background:#fff';x+=w0+10;f.srcdoc=t;document.body.appendChild(f);K.push(f)}
