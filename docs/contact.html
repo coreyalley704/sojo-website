@@ -169,7 +169,7 @@ body{background:var(--paper);color:var(--ink)}
 .gk b{display:block;font-size:1rem}
 .loopic{font-family:Inter;font-size:1.8rem;vertical-align:-3px;margin-right:6px}
 .loopnote b{font-family:Inter;font-weight:900;color:var(--ink)}
-@media(max-width:860px){.path{grid-template-columns:1fr;gap:44px}.path-line{display:none}.node+.node::before{content:"93";position:absolute;top:-38px;font-size:1.6rem}}
+@media(max-width:860px){.path{grid-template-columns:1fr;gap:44px}.path-line{display:none}.node+.node::before{content:"\2193";position:absolute;top:-38px;font-size:1.6rem}}
 .trip{width:100%;border-radius:6px;margin:22px 0 34px;display:block}
 @media(max-width:860px){.trip{margin-bottom:24px}}
 
@@ -1026,6 +1026,75 @@ body.t-worship :is(.band-dark,.mission,.ng,.babel)::before{content:"";position:a
 .gpill button[data-ask]{border:0;cursor:pointer;color:#F5F0E6;background:none;font:800 .92rem Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px}
 @media(max-width:760px){#askpair{left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr}#askpair .apv,#askb{padding:12px 10px}
 #askp{right:12px;left:12px;width:auto;bottom:calc(196px + env(safe-area-inset-bottom));max-height:calc(100vh - 220px)}}
+</style><style id="phone">
+/* ---- ALL WIDTHS: text the same color as its background, and unstyled leftovers ---- */
+html body .latest .stepcard .mono,html body .latest .stepcard .with strong{color:#8E5E5E}
+html body .spots .w,html body .spots a{color:#F5F0E6}html body .spots a{border-color:#F5F0E6}
+html body .ngpath a.on{color:#F5F0E6}
+html body .ngenv .mono{color:#605C55}
+html body .masters .evtot b{color:var(--acc)}
+html body .wk .big{color:var(--ink);-webkit-text-stroke:0}
+html body .presult[hidden]{display:none}
+html body p.thread{width:min(1180px,92vw);margin:30px auto;font-weight:600;line-height:1.5}html body .w p.thread{width:auto}
+html body p.thread .mv{display:inline-block;font:700 .74rem "Space Mono",monospace;text-transform:lowercase;border:1.5px solid currentColor;border-radius:99px;padding:3px 11px;margin-right:10px;vertical-align:1px}
+html body .pmailme input{width:20px;flex:none}
+html body #pplan>header .mono{color:var(--acc)!important}
+/* Watch: the sideways row of Shorts was stretching the page past the screen, on computers too */
+html body .w2main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}html body .w2main>*{min-width:0}
+html body .lp .center h2::after{margin-left:auto;margin-right:auto}
+/* ---- TABLETS AND PHONES ---- */
+@media(max-width:900px){
+html body .w2main{grid-template-columns:minmax(0,1fr)}html body .w2main .stepcard{position:static}
+html body .split2,html body .split2.rev{grid-template-columns:minmax(0,1fr)}html body .split2>*{min-width:0}
+}
+/* ---- PHONES ---- */
+@media(max-width:760px){
+html{-webkit-text-size-adjust:100%}
+/* sideways rows start on the page margin, not at the edge of the glass */
+html body .shelf{scroll-padding-inline:4vw}
+/* calmer photo behind the words at the top of each page */
+html body[class^="t-"] .ph .ghost-photo{opacity:.36}
+/* parts the page means to keep hidden until you tap (hint lines, unanswered results, the other Contact answers) */
+html body [hidden]{display:none!important}
+/* big enough and dark enough to read */
+html body :is(.kvh,.kend a small,.ns .rung span,.ns small,.lv h4,.wks b,.pc b,.stage .mono,cite){font-size:.74rem}
+html body .chwk cite,html body .step-n,html body .path em,html body .loopnote{color:#605C55}html body .vals>div:first-child .mono{color:var(--acc)}
+/* big enough to tap */
+html body .kvp{padding:11px 16px;min-height:44px}
+html body #oneedit{padding:12px 8px;margin:-12px -4px}
+html body .shorts,html body .wshorts .shorts{grid-auto-columns:146px}html body .short .d{font-size:.68rem}html body .short .ss::after{content:"";position:absolute;inset:-8px -8px -14px}
+html body .lp a.link,html body a.go,html body .team a,html body .pc-u,html body .pm .alt,html body .spots a{padding-top:9px;padding-bottom:9px}
+html body .spots a{border-bottom-width:2px;padding-bottom:3px}html body .team a{margin-top:0}
+html body .swc button{min-height:40px}
+html body .ft .fl{gap:2px 16px}html body .ft .fl a{font-size:.95em}html body .ft .fl a{padding:9px 0}
+html body details:not(.bq,.kls)>summary{padding-top:9px;padding-bottom:9px}
+html body .faq details{padding-top:9px;padding-bottom:9px}
+html body .mall summary{padding:13px 0}
+/* iPhones zoom the page in when a text box is under 16px */
+html body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:max(16px,1em)!important}html body .lgname input{font-size:1.4rem!important}
+/* columns and numbers that ran past their box */
+html body .split4{height:76px}html body .split4>div{padding:0 7px;flex-shrink:1}html body .split4>div:nth-child(4){flex:0 0 62px!important;padding:0 6px}
+html body .split4 b{font-size:1.15rem}html body .split4 span{font-size:.64rem;letter-spacing:-.03em}
+html body .tvn>div{grid-template-columns:minmax(0,1fr) auto}
+html body .yr{grid-template-columns:repeat(4,minmax(0,1fr))}html body .yr a,html body .yr span{min-width:0;height:84px}html body .yr a b{font-size:.8rem;letter-spacing:-.05em}
+html body .tcard{grid-template-columns:84px minmax(0,1fr)}html body .tcard dl{grid-template-columns:auto minmax(0,1fr)}
+html body .nglead{grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start}html body .nglead>div{min-width:0;overflow-wrap:anywhere}
+html body .swc .swt{flex-wrap:wrap}html body .swc .swp{white-space:normal}
+html body .ladder>*{min-width:0;overflow-wrap:break-word}
+html body .pipe{grid-template-columns:minmax(0,1fr)!important}html body .pipe>div{border-right:0;border-bottom:1px solid var(--line)}
+html body .team{grid-template-columns:repeat(2,minmax(0,1fr))}html body .team a{word-break:normal;overflow-wrap:anywhere}
+html body .pname input:not([type=checkbox]),html body .names input{width:100%}html body .pname label[for=pemail]{margin-left:0!important}
+html body .pmailme input{width:22px;height:22px}
+html body .mx{grid-template-columns:56px repeat(var(--n),minmax(0,1fr))}html body .mx .mxr .when{padding:0 4px;font-size:.66rem;letter-spacing:-.05em}html body .mx .mxh span{font-size:.68rem;letter-spacing:-.03em;padding:8px 1px;overflow-wrap:break-word}
+html body .offline{grid-template-columns:repeat(2,minmax(0,1fr))}html body .offline>div{min-width:0;overflow-wrap:anywhere}html body .offline b{overflow-wrap:normal}html body .offline .story img{float:none;display:block;margin:0 0 10px}
+html body .days{grid-template-columns:repeat(7,minmax(0,1fr))}html body .days i{width:min(34px,100%);height:auto;aspect-ratio:1}
+html body .vs label span{white-space:nowrap}
+/* bullets sat outside the page margin; link cards read left to right */
+html body ul.doing{padding-left:20px}
+html body .kend a{text-align:left}
+}
+/* ---- SMALLEST PHONES ---- */
+@media(max-width:360px){html body .ctrs{grid-template-columns:repeat(2,minmax(0,1fr))}html body .pc-big b{font-size:1.9rem}html body .yr a b{font-size:.68rem}html body .tcard>b{font-size:1.2rem}html body .split4 span{font-size:.56rem}html body .mx{grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}html body .mx .mxh span{font-size:.56rem;letter-spacing:-.04em}}
 </style><!-- corner --><style data-corner-css>#askpair,#vcard,.gpill{display:none!important}</style><!-- /corner --></head><body class="t-about"><style id="contact">
 .cneed{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .cneed button{border:2px solid var(--ink,#302E2A);background:#FFFCFA;color:#302E2A;border-radius:999px;padding:10px 16px;font:800 .92rem Inter,system-ui,sans-serif;cursor:pointer}
@@ -1270,4 +1339,4 @@ function fold(){folded=true;try{sessionStorage.setItem(K,"1")}catch(e){}sync()}
 new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 c.querySelector(".vx").addEventListener("click",function(){fold();ab.focus()});
 document.getElementById("vcask").addEventListener("click",function(){fold();if(panel.hidden)ab.click()});
-sync()})();</script><!-- visit-pop --><script src="visit-form.js" defer></script><!-- /visit-pop --><script data-nocc>window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$="#plan-a-visit"]');if(!a)return;if(!a.hasAttribute("data-visit"))a.setAttribute("data-visit","");e.preventDefault()},true);</script><!-- corner --><script src="y27/corner.js" onerror="document.querySelector('style[data-corner-css]').remove()"></script><!-- /corner --><script>/* Named click events for the Command Center dashboard (GA4), carried over from the live site. */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=(a.getAttribute('href')||'').toLowerCase(),c=a.className||'',n=null;if(/plan-a-visit|forms\/484192/.test(h)||/pyv-|apv/.test(c)||a.hasAttribute('data-visit'))n='plan_visit_click';else if(h.indexOf('sms:')===0)n='text_us_click';else if(h.indexOf('tel:')===0)n='call_click';else if(/give\.html|\/giving/.test(h))n='give_click';else if(/christmas|candlelight/.test(h))n='christmas_click';else if(/registrations|signups|forms\//.test(h))n='signup_click';else if(/youtube\.com|buzzsprout|watch\.html|\/live/.test(h))n='watch_listen_click';else if(/maps\.google|google\.com\/maps/.test(h))n='directions_click';else if(a.id==='askb'||a.hasAttribute('data-ask')||a.id==='vcask')n='ask_sojo_open';if(n&&window.gtag)gtag('event',n,{link_url:a.href||'',link_text:(a.textContent||'').trim().slice(0,60)});},true);</script><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"137c1c1027cfbe0b8606e7c1bfe8e140"})});</script></body></html>
+sync()})();</script><!-- visit-pop --><script src="visit-form.js" defer></script><!-- /visit-pop --><script data-nocc>window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href$="#plan-a-visit"]');if(!a)return;if(!a.hasAttribute("data-visit"))a.setAttribute("data-visit","");e.preventDefault()},true);</script><script id="phone-tabs">(function(){function go(){document.querySelectorAll(".sectabs .w").forEach(function(w){var a=w.querySelector("[aria-current=page]");if(a&&w.scrollWidth>w.clientWidth)w.scrollLeft+=a.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-a.offsetWidth)/2})}go();addEventListener("load",go)})();</script><!-- corner --><script src="y27/corner.js" onerror="document.querySelector('style[data-corner-css]').remove()"></script><!-- /corner --><script>/* Named click events for the Command Center dashboard (GA4), carried over from the live site. */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=(a.getAttribute('href')||'').toLowerCase(),c=a.className||'',n=null;if(/plan-a-visit|forms\/484192/.test(h)||/pyv-|apv/.test(c)||a.hasAttribute('data-visit'))n='plan_visit_click';else if(h.indexOf('sms:')===0)n='text_us_click';else if(h.indexOf('tel:')===0)n='call_click';else if(/give\.html|\/giving/.test(h))n='give_click';else if(/christmas|candlelight/.test(h))n='christmas_click';else if(/registrations|signups|forms\//.test(h))n='signup_click';else if(/youtube\.com|buzzsprout|watch\.html|\/live/.test(h))n='watch_listen_click';else if(/maps\.google|google\.com\/maps/.test(h))n='directions_click';else if(a.id==='askb'||a.hasAttribute('data-ask')||a.id==='vcask')n='ask_sojo_open';if(n&&window.gtag)gtag('event',n,{link_url:a.href||'',link_text:(a.textContent||'').trim().slice(0,60)});},true);</script><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"137c1c1027cfbe0b8606e7c1bfe8e140"})});</script></body></html>
