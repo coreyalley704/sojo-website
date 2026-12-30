@@ -1139,16 +1139,16 @@ html body[class^="t-"] .ph .ghost-photo{opacity:.36}
 /* parts the page means to keep hidden until you tap (hint lines, unanswered results, the other Contact answers) */
 html body [hidden]{display:none!important}
 /* big enough and dark enough to read */
-html body :is(.kvh,.kend a small,.short .d,.ns .rung span,.ns small,.lv h4,.wks b,.pc b,.stage .mono,cite){font-size:.74rem}
+html body :is(.kvh,.kend a small,.ns .rung span,.ns small,.lv h4,.wks b,.pc b,.stage .mono,cite){font-size:.74rem}
 html body .chwk cite,html body .step-n,html body .path em,html body .loopnote{color:#605C55}html body .vals>div:first-child .mono{color:var(--acc)}
 /* big enough to tap */
 html body .kvp{padding:11px 16px;min-height:44px}
 html body #oneedit{padding:12px 8px;margin:-12px -4px}
-html body .short .ss{min-height:36px;padding:8px 12px}
+html body .shorts{grid-auto-columns:140px}html body .short .d{font-size:.68rem}html body .short .ss::after{content:"";position:absolute;inset:-8px -8px -14px}
 html body .lp a.link,html body a.go,html body .team a,html body .pc-u,html body .pm .alt,html body .spots a{padding-top:9px;padding-bottom:9px}
 html body .spots a{border-bottom-width:2px;padding-bottom:3px}html body .team a{margin-top:0}
 html body .swc button{min-height:40px}
-html body .ft .fl{gap:2px 20px}html body .ft .fl a{padding:9px 0}
+html body .ft .fl{gap:2px 16px}html body .ft .fl a{font-size:.95em}html body .ft .fl a{padding:9px 0}
 html body details:not(.bq,.kls)>summary{padding-top:9px;padding-bottom:9px}
 html body .faq details{padding-top:9px;padding-bottom:9px}
 html body .mall summary{padding:13px 0}
@@ -1167,13 +1167,13 @@ html body .pipe{grid-template-columns:minmax(0,1fr)!important}html body .pipe>di
 html body .team{grid-template-columns:repeat(2,minmax(0,1fr))}html body .team a{word-break:normal;overflow-wrap:anywhere}
 html body .pname input:not([type=checkbox]),html body .names input{width:100%}html body .pname label[for=pemail]{margin-left:0!important}
 html body .pmailme input{width:22px;height:22px}
-html body .mx{grid-template-columns:62px repeat(var(--n),minmax(0,1fr))}html body .mx .mxh span{overflow-wrap:anywhere}
+html body .mx{grid-template-columns:56px repeat(var(--n),minmax(0,1fr))}html body .mx .mxr .when{padding:0 4px;font-size:.66rem;letter-spacing:-.05em}html body .mx .mxh span{font-size:.68rem;letter-spacing:-.03em;padding:8px 1px;overflow-wrap:break-word}
 /* bullets sat outside the page margin; link cards read left to right */
 html body ul.doing{padding-left:20px}
 html body .kend a{text-align:left}
 }
 /* ---- SMALLEST PHONES ---- */
-@media(max-width:360px){html body .pc-big b{font-size:1.9rem}html body .yr a b{font-size:.68rem}html body .tcard>b{font-size:1.2rem}html body .split4 span{font-size:.56rem}html body .mx .mxh span{font-size:.62rem;padding:8px 2px}}
+@media(max-width:360px){html body .pc-big b{font-size:1.9rem}html body .yr a b{font-size:.68rem}html body .tcard>b{font-size:1.2rem}html body .split4 span{font-size:.56rem}html body .mx{grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}html body .mx .mxh span{font-size:.56rem;letter-spacing:-.04em}}
 </style><!-- corner --><style data-corner-css>#askpair,#vcard,.gpill{display:none!important}</style><!-- /corner --></head><body class="t-give"><style>
 .chwk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px;counter-reset:wk}
 .chwk>div{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 16px 14px;position:relative}
