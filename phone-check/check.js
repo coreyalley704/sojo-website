@@ -23,6 +23,15 @@ async function load(p){
 if(H.m==='show'){var t=await load(H.p||'');
   if(H.js)t=t.replace(/<\/body>(?![\s\S]*<\/body>)/i,function(){return '<script>setTimeout(function(){'+H.js+'},700)<\/script></body>'});
   document.open();document.write(t);document.close();return}
+if(H.m==='sheet'){ // pages side by side at full height, vh frozen at an 844px phone
+  document.body.style.cssText='margin:0;background:#f0f';out.remove();var ps=(H.p||'').split(','),w0=+(H.w||390),x=0;var K=[];
+  for(const p of ps){var t=await load(p);
+    t=t.replace(/(\d*\.?\d+)(svh|dvh|lvh|vh)\b/g,function(_,n){return (n*8.44).toFixed(1)+'px'});
+    if(H.js)t=t.replace(/<\/body>(?![\s\S]*<\/body>)/i,function(){return '<script>setTimeout(function(){'+H.js+'},700)<\/script></body>'});
+    var f=document.createElement('iframe');f.scrolling='no';f.style.cssText='border:0;position:absolute;top:0;left:'+x+'px;width:'+w0+'px;height:844px;background:#fff';x+=w0+10;f.srcdoc=t;document.body.appendChild(f);K.push(f)}
+  function fit(){var m=0;K.forEach(function(f){try{var d=f.contentDocument;if(d&&d.body){var h=Math.min(d.body.scrollHeight,+(H.max||24000));if(h>200){f.style.height=h+'px';m=Math.max(m,h)}}}catch(e){}});document.body.style.height=m+'px';document.body.style.width=x+'px'}
+  for(var i=0;i<12;i++){await new Promise(function(r){setTimeout(r,700)});fit()}
+  document.title='SHEET READY';return}
 function sel(e){var s=e.tagName.toLowerCase();if(e.id)s+='#'+e.id;if(e.className&&e.className.baseVal===undefined)s+='.'+String(e.className).trim().split(/\s+/).slice(0,3).join('.');return s}
 function path(e){var a=[];for(var i=0;e&&e.tagName!=='BODY'&&i<4;i++){a.unshift(sel(e));e=e.parentElement}return a.join('>')}
 var ALL=["2027/", "2027/lock-screens/", "404.html", "90-day.html", "about.html", "baptism.html", "beliefs.html", "christmas-at-sojo/", "christmas/", "contact.html", "discover-sojo.html", "discover-you.html", "give.html", "giving.html", "gods-plan.html", "groups.html", "grow-in-a-group.html", "hello/", "how-to-grow.html", "", "know-grow-go.html", "lead-a-group.html", "leaders.html", "live/archive/2026-10-04.html", "live/archive/2026-10-11.html", "live/", "make-room.html", "makeroom/", "mission.html", "missions.html", "next-gen.html", "next-steps.html", "one-thing/", "our-story.html", "partner.html", "plan-a-visit.html", "priest-learn.html", "priest.html", "privacy/", "recap/", "seminars.html", "serve.html", "sojo-kids.html", "sojo-ya.html", "sojo-yth.html", "sunday-admin/", "sunday/archive/2026-10-04.html", "sunday/archive/2026-10-11.html", "sunday/", "swag.html", "teams.html", "thread-and-vine.html", "try-5.html", "watch.html", "yada.html"];
