@@ -444,7 +444,7 @@ html body .kend a{text-align:left}
 <header class="hero"><video class="ghost-photo" data-hero muted loop playsinline preload="none" poster="img/g06.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video><div class="w"><!-- series --><a class="sbar" href="#series"><img data-srcov src="img/covt-booklet-1-the-king-arrives.jpg" alt="" width="46" height="62"><span class="sbt"><small data-sr="bar">starts January 10</small><b data-sr="title">The King Arrives</b></span><i>Downloads</i></a><!-- /series --><div class="hero-top"><div class="big">2027</div><div><a class="mono heroaddr" href="https://www.google.com/maps/search/?api=1&amp;query=SOJO+Church&amp;query_place_id=ChIJby9CQQMFVIgRmWkOqLVEXro">325 mcgill ave nw, suite 148 &middot; concord, nc 28027 &middot; sundays 9 &amp; 11am</a><h1 style="margin-top:.3em">impact eternity <span>today.</span></h1><p class="lede">One year. One book. One city. In 2027 SOJO walks through the whole Gospel of Matthew, and every one of us learns to live as a priest who impacts eternity where we live, work and play.</p><div class="btns"><a class="btn" href="https://sojo.church/2027/">See the whole year</a><a class="btn ghost" href="#plan-a-visit" data-visit>Plan your first visit</a><a class="btn ghost" href="watch.html">Watch a message</a></div></div></div>
 </div></header>
 
-<!-- series --><section class="srs" id="series"><div class="w srs-in"><img class="scov" data-srcov src="img/covt-booklet-1-the-king-arrives.jpg" alt="Cover of the The King Arrives booklet" width="330" height="510">
+<!-- series --><section class="srs" id="series"><div class="w srs-in"><img class="scov" data-srcov src="img/covt-booklet-1-the-king-arrives.jpg" alt="The King Arrives booklet cover" width="330" height="510">
 <div><span class="mono" data-sr="when">our series &middot; from January 10 &middot; Matthew 3–4</span><h2 data-sr="head">The King Arrives.</h2><p class="sab" data-sr="about">Before Jesus does a single miracle, the Father calls him beloved. Then Jesus passes the tests in the wilderness and calls ordinary fishermen right where they work.</p>
 <div class="snx"><small data-sr="nxl">January 10</small><b data-sr="nxt">Beloved before he did anything</b><span data-sr="nxp">Matthew 3:13–17</span></div>
 <p class="stw" hidden><b data-sr="twl"></b> <span data-sr="twt"></span> <a href="https://sojo.church/2027/"></a></p>
@@ -469,7 +469,7 @@ function show(t){
   function link(k,h){document.querySelectorAll('[data-srl="'+k+'"]').forEach(function(e){e.setAttribute('href',h)})}
   var f=s.n+'-'+s.slug+'.pdf';
   link('plan',B+'reading-plans/reading-plan-'+f);link('book',B+'series-booklets/booklet-'+f);link('guide',B+'group-guides/group-guides-'+f);
-  document.querySelectorAll('img[data-srcov]').forEach(function(e){var u='img/covt-booklet-'+s.n+'-'+s.slug+'.jpg';if(e.getAttribute('src')!==u)e.setAttribute('src',u);if(e.alt)e.alt='Cover of the '+s.title+' booklet'});
+  document.querySelectorAll('img[data-srcov]').forEach(function(e){var u='img/covt-booklet-'+s.n+'-'+s.slug+'.jpg';if(e.getAttribute('src')!==u)e.setAttribute('src',u);if(e.alt)e.alt=s.title+' booklet cover'});
   put('title',s.title);put('head',/[?]$/.test(s.title)?s.title:s.title+'.');put('about',s.about);
   put('bar',soon?'starts '+nice(first):'our series right now');
   put('when',(soon?'our next series · starts sunday, '+nice(first):'our series right now · '+nice(first,1)+' to '+nice(last,1))+' · '+s.text);
