@@ -1026,6 +1026,29 @@ body.t-worship :is(.band-dark,.mission,.ng,.babel)::before{content:"";position:a
 .gpill button[data-ask]{border:0;cursor:pointer;color:#F5F0E6;background:none;font:800 .92rem Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px}
 @media(max-width:760px){#askpair{left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr}#askpair .apv,#askb{padding:12px 10px}
 #askp{right:12px;left:12px;width:auto;bottom:calc(196px + env(safe-area-inset-bottom));max-height:calc(100vh - 220px)}}
+</style><style id="phone">
+/* Watch: the row of Shorts was stretching the whole page to three screens wide */
+@media(max-width:900px){html body .w2main{grid-template-columns:minmax(0,1fr)}html body .w2main>*{min-width:0}html body .w2main .stepcard{position:static}}
+/* all widths: these labels were cream on cream inside the step card */
+html body .latest .stepcard .mono,html body .latest .stepcard .with strong{color:#8E5E5E}
+@media(max-width:760px){
+/* easier to tap */
+html body .kvp{padding:11px 16px;min-height:44px}
+html body .stepcard #oneedit{padding:12px 8px;margin:-12px -4px}
+html body .short .ss{min-height:36px;padding:8px 12px}
+/* iPhones zoom the page in when a text box is under 16px */
+html body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px}
+/* big numbers and rows that ran past their box */
+html body .split4>div{padding:0 8px}
+html body .tvn>div{grid-template-columns:minmax(0,1fr) auto}
+html body .yr a,html body .yr span{min-width:0;overflow:hidden}
+html body .tcard{grid-template-columns:84px minmax(0,1fr)}
+html body .tcard dl{grid-template-columns:auto minmax(0,1fr)}
+html body .nglead{grid-template-columns:110px minmax(0,1fr);gap:18px}
+html body .nglead>div{min-width:0;overflow-wrap:anywhere}
+html body .swc .swt{flex-wrap:wrap}html body .swc .swp{white-space:normal}
+html body .ladder>*{min-width:0;overflow-wrap:break-word}
+}
 </style><!-- corner --><style data-corner-css>#askpair,#vcard,.gpill{display:none!important}</style><!-- /corner --></head><body class="t-groups"><style>
 .vslot{aspect-ratio:16/9;border:2px dashed var(--ink);border-radius:12px;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(201,162,74,.08);position:relative}
 .brand>div:only-child{grid-column:1/-1}
