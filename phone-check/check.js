@@ -1,6 +1,6 @@
 // Phone layout checker for docs/. Hash: ref=<sha or branch>&m=measure|show&w=390,320&p=watch.html,index.html[&click=css][&css=1]
 (async function(){
-var H={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');H[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))});
+var H={};var Q=location.href;Q=Q.indexOf('h.html?')>0?Q.split('h.html?')[1].split('#')[0]:location.hash.slice(1);Q.split('&').forEach(function(x){var i=x.indexOf('=');H[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))});
 var RAW='https://raw.githubusercontent.com/coreyalley704/sojo-website/'+(H.ref||'main')+'/docs/';
 var out=document.getElementById('out');
 function esc(s){return s.replace(/<\/script/gi,'<\\/script')}
@@ -25,8 +25,10 @@ if(H.m==='show'){var t=await load(H.p||'');
   document.open();document.write(t);document.close();return}
 function sel(e){var s=e.tagName.toLowerCase();if(e.id)s+='#'+e.id;if(e.className&&e.className.baseVal===undefined)s+='.'+String(e.className).trim().split(/\s+/).slice(0,3).join('.');return s}
 function path(e){var a=[];for(var i=0;e&&e.tagName!=='BODY'&&i<4;i++){a.unshift(sel(e));e=e.parentElement}return a.join('>')}
-var rep='';out.textContent='';
-for(const p of (H.p||'').split(','))for(const w of (H.w||'390').split(',').map(Number)){
+var ALL=["2027/", "2027/lock-screens/", "404.html", "90-day.html", "about.html", "baptism.html", "beliefs.html", "christmas-at-sojo/", "christmas/", "contact.html", "discover-sojo.html", "discover-you.html", "give.html", "giving.html", "gods-plan.html", "groups.html", "grow-in-a-group.html", "hello/", "how-to-grow.html", "", "know-grow-go.html", "lead-a-group.html", "leaders.html", "live/archive/2026-10-04.html", "live/archive/2026-10-11.html", "live/", "make-room.html", "makeroom/", "mission.html", "missions.html", "next-gen.html", "next-steps.html", "one-thing/", "our-story.html", "partner.html", "plan-a-visit.html", "priest-learn.html", "priest.html", "privacy/", "recap/", "seminars.html", "serve.html", "sojo-kids.html", "sojo-ya.html", "sojo-yth.html", "sunday-admin/", "sunday/archive/2026-10-04.html", "sunday/archive/2026-10-11.html", "sunday/", "swag.html", "teams.html", "thread-and-vine.html", "try-5.html", "watch.html", "yada.html"];
+var rep='';out.textContent='';var list=H.p==='ALL'?ALL:(H.p||'').split(',');var R=[];var idx=0;var WS=(H.w||'390').split(',').map(Number);
+async function worker(){while(idx<list.length){var my=idx++;var p=list[my];var seen={};var acc='';
+for(const w of WS){
   try{
   var html=await load(p);var f=document.createElement('iframe');f.style.cssText='border:0;width:'+w+'px;height:844px;position:absolute;left:0;top:0;visibility:hidden';document.body.appendChild(f);
   f.srcdoc=html;await new Promise(function(r){f.onload=r;setTimeout(r,9000)});await new Promise(function(r){setTimeout(r,900)});
@@ -55,9 +57,10 @@ for(const p of (H.p||'').split(','))for(const w of (H.w||'390').split(',').map(N
   });
   function lst(n,o,m){var k=Object.keys(o);if(k.length)L.push(' '+n+' '+k.slice(0,m).map(function(x){return x+(o[x]>1?' x'+o[x]:'')}).join(' | ')+(k.length>m?' +'+(k.length-m):''))}
   lst('SMALLTEXT',S,14);lst('SMALLTAP',T,14);if(I.length)L.push(' ZOOMINPUT '+I.join(' | '));
-  rep+=L.join('\n')+'\n';f.remove();
-  }catch(x){rep+='== '+p+' @'+w+' ERROR '+x+'\n'}
-  out.textContent=rep;
+  var hd=L.shift();L=L.filter(function(x){var k=x.replace(/\d+/g,'');if(seen[k])return false;seen[k]=1;return true});acc+=[hd].concat(L).join('\n')+'\n';f.remove();
+  }catch(x){acc+='== '+p+' @'+w+' ERROR '+x+'\n'}
 }
-out.textContent=rep+'DONE';
+R[my]=acc}}
+var ws=[];for(var i=0;i<6;i++)ws.push(worker());await Promise.all(ws);
+out.textContent=R.join('')+'DONE';
 })();
