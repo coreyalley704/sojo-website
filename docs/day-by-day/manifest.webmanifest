@@ -1,0 +1,30 @@
+{
+ "id": "/day-by-day/",
+ "name": "SOJO Day by Day",
+ "short_name": "Day by Day",
+ "description": "A year in Matthew, one day at a time. Read along with SOJO Church, Monday to Friday, and watch it grow.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#302E2A",
+ "theme_color": "#302E2A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
