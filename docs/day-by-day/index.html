@@ -1396,6 +1396,7 @@ function go(p, v, s = []) {
 }
 function route() {
   const h = location.hash.slice(1); if (h === hash()) return;
+  if (!h) return go(S.done.length ? 'today' : 'home');
   let [p, a, c] = h.split('-'); p = { more: 'me', watch: 'church' }[p] || p;
   if (p === 'read' && /^\d+$/.test(a) && +a <= LAST && refsOf(+a)) return go('read', null, hasSteps(+a) && STEP.includes(c) && c !== 'read' ? [+a, c] : [+a]);
   if (p === 'day' && /^\d+$/.test(a) && +a <= LAST) return go('today', +a);
